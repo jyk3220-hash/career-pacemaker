@@ -539,6 +539,9 @@ label.lab{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:6
 .inapp-tip svg{width:14px;height:14px;flex:0 0 14px;margin-top:1px}
 .len-hint{font-size:11px;line-height:1.5;color:var(--warn);display:flex;align-items:flex-start;gap:5px}
 .len-hint svg{width:12px;height:12px;flex:0 0 12px;margin-top:1px}
+/* 입력 한도에 닿으면 카운터를 경고색으로 바꾸고, 잘린 글자를 숨기지 않고 알려 줍니다. */
+.count.is-limit,#sensChars.is-limit{color:var(--warn);font-weight:700}
+.len-hint.limit{margin-top:6px;padding:7px 9px;border:1px solid rgba(228,180,94,.28);border-radius:8px;background:var(--warn-soft);display:block}
 
 /* ---------- role picker ---------- */
 .role-card{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,var(--surface),#10161e);padding:14px}
@@ -1201,6 +1204,7 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
               </div>
               <input type="file" id="resumeFile" accept=".pdf,.txt,.md,application/pdf,text/plain" class="sr" tabindex="-1">
               <textarea class="field resume-area" id="resumeText" placeholder="예) 2021.03–현재 · OO테크 B2B 마케팅 매니저&#10;- ABM 캠페인 12개 기획·운영, SQL 320건/분기 확보 (전년 대비 42% 증가)&#10;- 리드당 비용 18% 절감, 콘텐츠 재활용으로 제작 리드타임 5일 → 2일&#10;- 팀 4명 중 캠페인 기획 1인 담당, 집행은 대행사 2곳 협업" spellcheck="false"></textarea>
+              <div class="len-hint limit" id="resumeLimitHint" role="status" aria-live="polite" hidden></div>
             </div>
             <div class="panel-foot">
               <span>직접 쓴 문장이 좋습니다. 수치와 기간이 들어가면 질문이 더 날카로워집니다.</span>
@@ -1218,6 +1222,7 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
               <label class="lab" for="jdText">원티드 · 리멤버 · 잡코리아 공고를 그대로 복사</label>
               <textarea class="field resume-area" id="jdText" placeholder="예) [주요 업무]&#10;- B2C 앱 그로스 전략 수립 및 퍼널 개선 (설치→가입→첫 구매)&#10;- 코호트 기반 리텐션 분석, A/B 테스트 설계·운영&#10;- CAC/ROAS 관리와 채널 예산 배분&#10;&#10;[자격 요건]&#10;- 그로스 마케팅 실무 5년 이상&#10;- SQL 또는 BI 툴을 활용한 직접 분석 경험&#10;- B2C 앱 서비스 지표 운영 경험" spellcheck="false"></textarea>
               <div class="len-hint" id="jdLenHint" hidden>주요업무·자격요건·우대사항 위주로 남기면 분석 정확도와 속도가 높아집니다</div>
+              <div class="len-hint limit" id="jdLimitHint" role="status" aria-live="polite" hidden></div>
             </div>
             <div class="panel-foot">
               <span>자격 요건 · 우대 사항이 포함되면 Fit/Gap 판정 정확도가 올라갑니다.</span>
@@ -1355,6 +1360,7 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
               <span class="spacer"></span>
               <button class="btn btn-primary btn-sm" id="sensRun"><svg><use href="#i-spark"/></svg>교정 스크립트 만들기</button>
             </div>
+            <div class="len-hint limit" id="sensLimitHint" role="status" aria-live="polite" hidden></div>
             <div class="divider"></div>
             <p class="tiny faint" style="line-height:1.65">감정적인 표현이나 회사에 대한 부정적 평가가 들어가도 괜찮습니다. 면접관이 들을 수 있는 언어로 다시 구성합니다.</p>
           </div>
@@ -1807,7 +1813,7 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
       ]
     },
     {
-      id: 'rd', label: '화학·배터리 공정 R&D', short: '공정·소재 R&D',
+      id: 'rd', label: '화학·배터리 공정 R&D', short: '화학·배터리 R&D',
       tagline: '수율과 재현성, 스케일업으로 증명합니다.',
       terms: ['공정', '수율', '불량', 'DOE', '스케일업', '파일럿', '양극재', '전해액', '분리막', '전지', '배터리', '소재', '합성', '코팅', '소결', '품질', 'Cpk', 'FMEA', '레시피', '슬러리', 'NCM', 'LFP', '셀', '열처리', '압연', '분석', '화학', '화공'],
       kpis: [
@@ -1973,6 +1979,13 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
 
   var METRIC_RE = /(\d+(?:[.,]\d+)?)\s*(퍼센트포인트|%p|퍼센트|개월|시간|USD|ppm|%|억|만|천|배|명|개|건|pt|원|달러|MT|톤|℃|일|주|년|분|곳|번)/gi;
 
+  /* 기간·횟수(년·개월·일·주·시간·분·번·곳)는 성과 수치가 아닙니다.
+     "2019년에 입사해 3년 동안 일했고"를 수치 2개로 세면 수치 개수·수치 밀도·수치 점수가 부풀려집니다.
+     다만 "21일에서 45일로", "3개월 → 1개월"처럼 변화를 보여 주는 기간은 성과 수치로 인정합니다. */
+  var SPAN_UNITS = { '년': 1, '개월': 1, '일': 1, '주': 1, '시간': 1, '분': 1, '번': 1, '곳': 1 };
+  var CHANGE_AFTER_RE = /^\s*(?:에서|부터|→|->|~|∼|로\s*(?:늘|줄|단축|개선|증가|감소|확대|축소|향상|절감|줄이|늘리|당기|끌어))/;
+  var CHANGE_BEFORE_RE = /(?:→|->|~|∼)\s*$/;
+
   /* ---------------------------------------------------------
      utils
      --------------------------------------------------------- */
@@ -2076,10 +2089,22 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
     while ((m = re.exec(text)) !== null) {
       var start = Math.max(0, m.index - 40);
       var ctx = text.slice(start, Math.min(text.length, m.index + m[0].length + 40)).replace(/\s+/g, ' ');
-      out.push({ raw: m[0].trim(), value: parseFloat(String(m[1]).replace(/,/g, '')), unit: m[2], ctx: ctx });
+      /* kind: 'perf'는 성과 수치, 'span'은 기간·횟수입니다. @see SPAN_UNITS */
+      var tail = text.slice(m.index + m[0].length, Math.min(text.length, m.index + m[0].length + 14));
+      var head = text.slice(Math.max(0, m.index - 8), m.index);
+      var changed = CHANGE_AFTER_RE.test(tail) || CHANGE_BEFORE_RE.test(head);
+      out.push({
+        raw: m[0].trim(), value: parseFloat(String(m[1]).replace(/,/g, '')), unit: m[2],
+        kind: (SPAN_UNITS[m[2]] && !changed) ? 'span' : 'perf', ctx: ctx
+      });
       if (out.length > 60) break;
     }
     return out;
+  }
+
+  /* 성과 수치만 — 수치 개수·밀도·점수·인용은 기간·횟수를 빼고 셉니다. */
+  function perfMetricsOf(text) {
+    return metricsOf(text).filter(function (m) { return m.kind !== 'span'; });
   }
 
   /* 수치 문맥: "92.0%"만 말하면 무엇의 수치인지 사라지므로
@@ -2514,7 +2539,7 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
       var hits = terms.filter(function (t) { return lower.indexOf(t.key) !== -1; });
       if (!hits.length) return;
       if (line.length < 14) return;
-      var ms = metricsOf(line).length;
+      var ms = perfMetricsOf(line).length;
       // a role header (date + company) is not evidence of a capability
       var header = /^20\d{2}[.\-\/]/.test(line) && ms === 0;
       if (header) return;
@@ -2590,8 +2615,8 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
     var achievementLines = splitLines(resume).filter(function (line) {
       return /(증가|절감|단축|확보|개선|달성|성장|전환|수율|불량|매출|리드타임|유지율|생산성)/.test(line);
     });
-    var rMetrics = metricsOf(achievementLines.length ? achievementLines.join('\n') : resume);
-    var jMetrics = metricsOf(jd);
+    var rMetrics = perfMetricsOf(achievementLines.length ? achievementLines.join('\n') : resume);
+    var jMetrics = perfMetricsOf(jd);
     var domR = domainScore(resume);
     var domJ = domainScore(jd);
     var sameDomain = domR.top.id === domJ.top.id && domR.top.score > 0;
@@ -3002,7 +3027,7 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
   function claimOptions(resume) {
     var lines = splitLines(resume);
     var scored = lines.map(function (line, i) {
-      var ms = metricsOf(line);
+      var ms = perfMetricsOf(line);
       var s = ms.length * 4 + (/(성과|달성|개선|증가|절감|단축|확보|성장|전환|수율|매출)/.test(line) ? 3 : 0) + Math.min(line.length / 100, 1);
       return { text: tidyClaim(line), metrics: ms, score: s, order: i };
     }).filter(function (x) { return x.text.length >= 12 && x.metrics.length > 0; });
@@ -3027,7 +3052,7 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
   function evalAnswer(text, stage) {
     var t = clean(text).replace(/\s+/g, ' ').trim();
     var len = t.length;
-    var ms = metricsOf(t);
+    var ms = perfMetricsOf(t);
     var hasBaseline = hasBaselineSignal(t);
     var hasHyp = /(가설|검증|실험|A\/B|테스트|원인|반증|틀렸|실패|오판|예상과)/i.test(t);
     var own = /(제가|내가|직접|주도|설계|기획|실행|리드|제안|만들|정리)/.test(t);
@@ -3082,7 +3107,7 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
     if (stage === 2) {
       var prevText = clean(prev || '');
       var hadHyp = /(가설|검증|실험|실패|틀렸|A\/B)/.test(prevText);
-      var nums = metricsOf(prevText);
+      var nums = perfMetricsOf(prevText);
       if (!hadHyp) {
         return '지금 답변에는 실패한 가설이 보이지 않습니다. 성과만 들으면 판단 과정을 검증할 수 없습니다. 가장 크게 틀렸던 가설 하나와, 어떤 데이터를 보고 언제 수정했는지 말씀해 주세요.';
       }
@@ -3099,6 +3124,16 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
     return '이 성과가 본인이 없어도 재현될 수 있는 것인지 확인하겠습니다.' + (metric ? ' 앞서 언급한 ' + metric + ' 기준으로, ' : ' ') + '같은 문제를 다른 제품·조직에 적용한다면 무엇을 그대로 가져가시겠습니까? 그 방식이 통하지 않는 조건도 함께 말씀해 주세요.';
   }
 
+  /* 드릴 리포트의 라벨과 점수 색은 같은 임계를 씁니다.
+     (색은 75/60, 라벨은 76/58을 보고 있어 75점이 초록인데 “보완 후 투입”으로 나오던 문제) */
+  var DRILL_READY = 76, DRILL_REVISE = 58;
+  function drillTier(total) {
+    var t = Number(total) || 0;
+    if (t >= DRILL_READY) return { key: 'ready', label: '실전 투입 가능' };
+    if (t >= DRILL_REVISE) return { key: 'revise', label: '보완 후 투입' };
+    return { key: 'rewrite', label: '재작성 필요' };
+  }
+
   function demoDrillReport(claim, answers, evals) {
     var keys = ['logic', 'numbers', 'ownership', 'impact'];
     var avg = { logic: 0, numbers: 0, ownership: 0, impact: 0 };
@@ -3107,7 +3142,8 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
     });
     var weakest = keys.slice().sort(function (a, b) { return avg[a] - avg[b]; })[0];
     var total = round(avg.logic * 0.3 + avg.numbers * 0.25 + avg.ownership * 0.2 + avg.impact * 0.25);
-    var label = total >= 76 ? '실전 투입 가능' : total >= 58 ? '보완 후 투입' : '재작성 필요';
+    var tier = drillTier(total);
+    var label = tier.label;
     var names = { logic: '문제 해결 논리', numbers: '수치 근거', ownership: '주도적 기여도', impact: '비즈니스 임팩트' };
     var rebuttals = [];
     if (evals.some(function (e) { return !e.flags.baseline; })) {
@@ -3128,11 +3164,15 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
     if (avg.impact < 70) {
       rebuttals.push({ point: '규모가 보이지 않음', why: '직함이 아니라 예산·매출·인원 규모로 경력을 읽습니다.', counter: '“예산 O억, 인원 O명, 매출 O억 규모에서 결정했다”를 첫 문장에 넣으세요.' });
     }
-    if (rebuttals.length < 3) {
-      rebuttals.push({ point: '대안 비교가 없음', why: '하나의 선택지만 말하면 판단력이 아니라 실행력만 보입니다.', counter: '검토했지만 버린 대안 1개와 버린 이유를 한 문장으로 준비하세요.' });
-    }
-    if (rebuttals.length < 3) {
-      rebuttals.push({ point: '성과의 반증 데이터', why: '좋은 지표만 말하면 나쁜 신호를 읽는 능력을 확인할 수 없습니다.', counter: '같은 시기에 악화된 지표 1개와 그 원인 해석을 준비하세요.' });
+    /* 반박은 최소 3건을 보장합니다. 예전에는 두 번의 if가 push 전후 길이를 봐서
+       아무 조건도 걸리지 않은 경우 0→1→2로 끝나 2건만 나왔습니다. */
+    var FALLBACK_REBUTTALS = [
+      { point: '대안 비교가 없음', why: '하나의 선택지만 말하면 판단력이 아니라 실행력만 보입니다.', counter: '검토했지만 버린 대안 1개와 버린 이유를 한 문장으로 준비하세요.' },
+      { point: '성과의 반증 데이터', why: '좋은 지표만 말하면 나쁜 신호를 읽는 능력을 확인할 수 없습니다.', counter: '같은 시기에 악화된 지표 1개와 그 원인 해석을 준비하세요.' },
+      { point: '결론이 뒤에 나음', why: '면접관은 답변의 첫 문장에서 결론을 찾습니다. 배경 설명부터 시작하면 핵심이 묻힙니다.', counter: '첫 문장에 “무엇을 바꿨고 결과가 어땠는지”를 먼저 말하고, 그 다음에 배경을 붙이세요.' }
+    ];
+    for (var fi = 0; fi < FALLBACK_REBUTTALS.length && rebuttals.length < 3; fi++) {
+      if (!rebuttals.some(function (x) { return x.point === FALLBACK_REBUTTALS[fi].point; })) rebuttals.push(FALLBACK_REBUTTALS[fi]);
     }
     function pick(i) {
       var a = clean(answers[i] || '').trim();
@@ -3202,7 +3242,7 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
     if (/(성장|배우|배움|도전|새로운)/.test(t)) return '더 큰 문제를 다룰 환경이 필요했습니다.';
     if (/(구조조정|정리해고|권고사직|폐업|합병|M&A)/.test(t)) return '조직 개편으로 제 역할이 없어졌습니다.';
     if (hasFamily) return '가족 일정으로 온전히 일할 수 없는 기간이 있었습니다.';
-    return '당시 원한 역할과 실제 업무 범위가 달랐습니다.';
+    return '당시 원했던 역할과 실제 업무 범위가 달랐습니다.';
   }
 
   function neutralizeFacts(raw) {
@@ -3262,9 +3302,8 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
     var persona = PERSONAS[personaId] || PERSONAS.lead;
     var reason = reasonSentence(raw, cat.id);
     var fact = factSentence(raw, cat.id);
-    var ms = metricsOf(raw);
-    var DUR_UNITS = { '년': 1, '개월': 1, '일': 1, '주': 1, '시간': 1, '분': 1 };
-    var scored = ms.filter(function (m) { return !DUR_UNITS[m.unit]; });
+    var ms = perfMetricsOf(raw);
+    var scored = ms.slice();
     scored.sort(function (a, b) {
       var rank = function (m) { return /%|%p/.test(m.unit) ? 0 : /배|억|만/.test(m.unit) ? 1 : /건|명|개/.test(m.unit) ? 2 : 3; };
       return rank(a) - rank(b);
@@ -3842,7 +3881,7 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
   function refineAnswer(answer, role) {
     var text = clean(answer).replace(/\s+/g, ' ').trim();
     var sents = splitSentences(text);
-    var ms = metricsOf(text);
+    var ms = perfMetricsOf(text);
     var lead = sents[0] || text;
     var metric = ms[0] ? ms[0].raw : '';
     var kpi = role && role.kpis && role.kpis[0] ? role.kpis[0].k : '핵심 성과 수치';
@@ -3944,7 +3983,7 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
   function topMetricLabels(texts, n) {
     var out = [];
     (texts || []).forEach(function (t) {
-      metricsOf(t || '').forEach(function (m) {
+      perfMetricsOf(t || '').forEach(function (m) {
         if (out.indexOf(m.raw) === -1) out.push(m.raw);
       });
     });
@@ -4048,10 +4087,10 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
   PACE.util = {
     $: $, $$: $$, esc: esc, clean: clean, clamp: clamp, round: round, sum: sum, uniq: uniq,
     josa: josa, josaRo: josaRo, josaIeot: josaIeot, josaIrago: josaIrago, hasJong: hasJong, truncate: truncate, splitLines: splitLines, splitSentences: splitSentences, fmtYears: fmtYears,
-    metricsOf: metricsOf, tokenList: tokenList, topTerms: topTerms, tidyClaim: tidyClaim, escapeRe: escapeRe,
+    metricsOf: metricsOf, perfMetricsOf: perfMetricsOf, tokenList: tokenList, topTerms: topTerms, tidyClaim: tidyClaim, escapeRe: escapeRe,
     isResumeQuote: isResumeQuote, termHits: termHits
   };
-  PACE.data = { PERSONAS: PERSONAS, SENSITIVE: SENSITIVE, DOMAINS: DOMAINS, INTENSITY: INTENSITY, ROLES: ROLES, GENERIC_ROLE: GENERIC_ROLE, AXIS_NAME: AXIS_NAME };
+  PACE.data = { PERSONAS: PERSONAS, SENSITIVE: SENSITIVE, DOMAINS: DOMAINS, INTENSITY: INTENSITY, ROLES: ROLES, GENERIC_ROLE: GENERIC_ROLE, AXIS_NAME: AXIS_NAME, MAX_TEXT: MAX_TEXT };
   PACE.state = state;
   PACE.store = { load: loadState, save: saveState, addSession: addSession, countUsage: countUsage };
   PACE.roles = { list: ROLES, generic: GENERIC_ROLE, byId: roleById, detect: detectRole, resolve: resolveRole, block: roleBlock, kpiCheck: roleKpiCheck };
@@ -4060,6 +4099,7 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
   PACE.engine = {
     analyzeFit: analyzeFit, extractRequirements: extractRequirements, reqKey: reqKey,
     evalAnswer: evalAnswer, demoDrillQuestion: demoDrillQuestion, demoDrillReport: demoDrillReport,
+    drillTier: drillTier,
     sensitiveDemo: sensitiveDemo, quickQuestions: quickQuestions, claimOptions: claimOptions,
     findYears: findYears, tenureMonths: tenureMonths, domainScore: domainScore
   };
@@ -4599,10 +4639,14 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
      --------------------------------------------------------- */
   function updateCounts() {
     var r = $('#resumeText'), j = $('#jdText');
-    $('#resumeCount').textContent = (state.resume ? state.resume.length.toLocaleString('ko-KR') : 0) + '자';
-    $('#jdCount').textContent = (state.jd ? state.jd.length.toLocaleString('ko-KR') : 0) + '자';
+    var rLen = state.resume ? state.resume.length : 0, jLen = state.jd ? state.jd.length : 0;
+    /* 한도에 닿으면 카운터에 "· 한도"를 붙여, 더 쓴 글자가 저장되지 않는다는 걸 바로 보이게 합니다. */
+    $('#resumeCount').textContent = rLen.toLocaleString('ko-KR') + '자' + (rLen >= D.MAX_TEXT ? ' · 한도' : '');
+    $('#jdCount').textContent = jLen.toLocaleString('ko-KR') + '자' + (jLen >= D.MAX_TEXT ? ' · 한도' : '');
+    $('#resumeCount').classList.toggle('is-limit', rLen >= D.MAX_TEXT);
+    $('#jdCount').classList.toggle('is-limit', jLen >= D.MAX_TEXT);
     var hint = $('#jdLenHint');
-    if (hint) hint.hidden = !(state.jd && state.jd.length > JD_HINT_LIMIT);
+    if (hint) hint.hidden = !(jLen > JD_HINT_LIMIT);
     if (r && r.value !== state.resume) r.value = state.resume;
     if (j && j.value !== state.jd) j.value = state.jd;
   }
@@ -4748,6 +4792,39 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
 
   var JD_HINT_LIMIT = 12000;
 
+  /* 입력 한도(20,000자 / 민감질문 3,000자)는 저장·분석 비용을 묶기 위해 둡니다.
+     다만 예전처럼 넘은 글자를 조용히 버리지 않고, 몇 자가 잘렸는지 화면에 남깁니다. */
+  var LIMIT_TEXT = {
+    resume: '경력기술서는 20,000자까지만 저장됩니다.',
+    jd: '채용공고는 20,000자까지만 저장됩니다.',
+    sens: '상황 설명은 3,000자까지만 입력할 수 있습니다.'
+  };
+  var limitToastShown = {};
+  var SENS_MAX = 3000;
+
+  function showLimitHint(kind, dropped) {
+    var el = $('#' + kind + 'LimitHint');
+    var count = $('#' + kind + 'Count') || $('#' + (kind === 'sens' ? 'sensChars' : kind + 'Count'));
+    if (count) count.classList.toggle('is-limit', dropped > 0);
+    if (!el) return;
+    if (!dropped) { el.hidden = true; el.textContent = ''; return; }
+    el.hidden = false;
+    el.textContent = LIMIT_TEXT[kind] + ' 방금 입력한 ' + dropped.toLocaleString('ko-KR') + '자는 잘려서 반영되지 않았습니다. 나눠서 넣어 주세요.';
+    if (!limitToastShown[kind]) {
+      limitToastShown[kind] = true;
+      toast(LIMIT_TEXT[kind] + ' 넘은 글자는 잘렸습니다.', 'err');
+    }
+  }
+
+  /* 한도를 넘은 입력을 자르고, 자른 글자 수를 반환합니다(0이면 그대로). */
+  function applyTextLimit(el, kind, max) {
+    if (!el || el.value.length <= max) return 0;
+    var dropped = el.value.length - max;
+    el.value = el.value.slice(0, max);
+    showLimitHint(kind, dropped);
+    return dropped;
+  }
+
   /* 공고를 웹에서 그대로 복사하면 빈 줄과 탭이 잔뜩 섞입니다. 분석에 필요 없는
      공백만 걷어내고, 문단 나눔(빈 줄 하나)과 줄바꿈은 그대로 둡니다. */
   function cleanJdText(t) {
@@ -4762,13 +4839,13 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
   function bindInputs() {
     var rt = $('#resumeText'), jt = $('#jdText');
     rt.addEventListener('input', function () {
-      if (rt.value.length > 20000) { rt.value = rt.value.slice(0, 20000); toast('입력은 20,000자까지 저장됩니다.'); }
+      if (!applyTextLimit(rt, 'resume', D.MAX_TEXT) && rt.value.length < D.MAX_TEXT) showLimitHint('resume', 0);
       state.resume = rt.value;
       updateCounts();
       saveSoon();
     });
     jt.addEventListener('input', function () {
-      if (jt.value.length > 20000) { jt.value = jt.value.slice(0, 20000); toast('입력은 20,000자까지 저장됩니다.'); }
+      if (!applyTextLimit(jt, 'jd', D.MAX_TEXT) && jt.value.length < D.MAX_TEXT) showLimitHint('jd', 0);
       state.jd = jt.value;
       updateCounts();
       saveSoon();
@@ -4787,7 +4864,10 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
       var start = jt.selectionStart == null ? jt.value.length : jt.selectionStart;
       var end = jt.selectionEnd == null ? start : jt.selectionEnd;
       var before = jt.value.slice(0, start), after = jt.value.slice(end);
-      jt.value = (before + clean + after).slice(0, 20000);
+      var merged = before + clean + after;
+      var dropped = Math.max(0, merged.length - D.MAX_TEXT);
+      jt.value = merged.slice(0, D.MAX_TEXT);
+      if (dropped) showLimitHint('jd', dropped);
       var caret = Math.min(before.length + clean.length, jt.value.length);
       try { jt.setSelectionRange(caret, caret); } catch (err) { /* ignore */ }
       jt.dispatchEvent(new Event('input', { bubbles: true }));
@@ -5104,11 +5184,16 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
       text = text.trim();
       if (isPdf && text.length < 50) throw new Error('PDF에서 읽은 텍스트가 50자 미만입니다(스캔 이미지 PDF일 수 있습니다). OCR 후 텍스트를 붙여넣거나 다른 파일을 사용해 주세요.');
       if (text.length < 30) throw new Error('읽은 텍스트가 너무 짧습니다. 다른 파일을 사용해 주세요.');
-      state.resume = text.slice(0, 20000);
+      state.resume = text.slice(0, D.MAX_TEXT);
       updateCounts();
       PACE.store.save();
       nameEl.textContent = label + ' · ' + state.resume.length.toLocaleString('ko-KR') + '자 추출 완료';
-      toast('경력기술서를 불러왔습니다.');
+      if (text.length > D.MAX_TEXT) {
+        showLimitHint('resume', text.length - D.MAX_TEXT);
+        toast('파일에서 읽은 ' + text.length.toLocaleString('ko-KR') + '자 중 20,000자만 불러왔습니다.', 'err');
+      } else {
+        toast('경력기술서를 불러왔습니다.');
+      }
     } catch (err) {
       nameEl.textContent = 'PDF · TXT 파일을 끌어다 놓거나 클릭';
       toast(err && (err.message || err) ? AI.errorText(err) : '파일을 읽지 못했습니다.', 'err');
@@ -5583,6 +5668,12 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
 
   function scoreClass(v) { return v >= 75 ? 'good' : v >= 50 ? 'mid' : 'bad'; }
 
+  /* 드릴 리포트 점수 색은 라벨과 같은 임계(engine.drillTier)를 씁니다. */
+  function drillColor(total) {
+    var tier = E.drillTier(total);
+    return tier.key === 'ready' ? 'var(--ok)' : tier.key === 'revise' ? 'var(--warn)' : 'var(--danger)';
+  }
+
   function critRow(label, v) {
     return '<div class="crit ' + scoreClass(v) + '"><span>' + label + '</span><div class="track"><div class="fill" style="width:' + v + '%"></div></div><span class="v">' + v + '</span></div>';
   }
@@ -5756,7 +5847,7 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
       kk.forEach(function (k) { sc[k] = U.round(d.evals.reduce(function (a, e) { return a + (e.scores[k] || 0); }, 0) / Math.max(1, d.evals.length)); });
     }
     var html = '<div class="card"><div class="card-head"><h3>최종 리포트</h3><span class="spacer"></span><span class="badge badge-accent">' + esc(r.label) + '</span></div>' +
-      '<div class="row wrap" style="gap:18px"><div><div class="score-big" style="color:' + (r.total >= 75 ? 'var(--ok)' : r.total >= 60 ? 'var(--warn)' : 'var(--danger)') + '">' + r.total + '</div><div class="tiny faint" style="margin-top:2px">종합 점수</div></div>' +
+      '<div class="row wrap" style="gap:18px"><div><div class="score-big" style="color:' + drillColor(r.total) + '">' + r.total + '</div><div class="tiny faint" style="margin-top:2px">종합 점수</div></div>' +
       '<div class="grow" style="min-width:200px"><div class="small" style="color:var(--text-2);line-height:1.65">' + esc(r.summary) + '</div></div></div>' +
       '<div class="divider"></div>' +
       critRow('논리', sc.logic) + critRow('수치', sc.numbers) + critRow('기여도', sc.ownership) + critRow('임팩트', sc.impact) +
@@ -5830,8 +5921,10 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
     $('#sensRun').addEventListener('click', runSensitive);
     var ta = $('#sensRaw');
     ta.addEventListener('input', function () {
-      $('#sensChars').textContent = ta.value.length + '자';
-      if (ta.value.length > 3000) { ta.value = ta.value.slice(0, 3000); }
+      var dropped = applyTextLimit(ta, 'sens', SENS_MAX);
+      $('#sensChars').textContent = ta.value.length.toLocaleString('ko-KR') + '자' + (ta.value.length >= SENS_MAX ? ' · 한도' : '');
+      $('#sensChars').classList.toggle('is-limit', ta.value.length >= SENS_MAX);
+      if (!dropped && ta.value.length < SENS_MAX) showLimitHint('sens', 0);
     });
   }
 
