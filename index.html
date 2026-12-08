@@ -1549,7 +1549,7 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
           <button data-intensity="standard" class="is-on">기본</button>
           <button data-intensity="hard">강함 · 실전 압박</button>
         </div>
-        <div class="note-box">강함을 선택하면 질문이 더 구체적으로 파고들고, 답변 평가 기준도 엄격해집니다.</div>
+        <div class="note-box">강함을 선택하면 Gap 질문이 더 압박적인 문형으로 바뀝니다. 답변 점수는 기본과 같은 기준으로 매기고, 5분 실전 통화는 설정과 관계없이 항상 강함 문형으로 진행됩니다.</div>
       </div>
 
       <div class="note-box" id="keyStoreNote">
@@ -1596,27 +1596,27 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
         <div class="plan">
           <div class="p-head"><span class="p-name">베타 기간 · 무료</span><span class="p-price">0원</span></div>
           <div class="p-desc">베타 기간에는 내장 엔진으로 전 기능을 무료로 씁니다. 정식 출시 후 무료 플랜은 핵심 질문 3개 · 모의면접 1회입니다.</div>
-          <ul><li>4개 모드 무제한</li><li>세션 기록 · 치트시트</li></ul>
+          <ul><li>베타 기간: 4개 모드 무제한</li><li>세션 기록 · 치트시트</li></ul>
         </div>
         <div class="plan hero-plan">
           <span class="p-tag">주력</span>
           <div class="p-head"><span class="p-name">1개월 집중 패스</span><span class="p-price">29,000원<small>/월</small></span></div>
           <div class="p-desc">한 달 안에 면접을 끝내는 분.</div>
-          <ul><li>4개 모드 무제한</li><li>3단 꼬리질문 · 수정 스크립트 저장</li><li>민감 질문 방어 전체 카테고리</li><li>세션 기록 · 재복기</li></ul>
+          <ul><li>정식 출시 후 4개 모드 무제한</li><li>3단 꼬리질문 · 수정 스크립트 저장</li><li>민감 질문 방어 전체 카테고리</li><li>세션 기록 · 재복기</li></ul>
         </div>
         <div class="plan">
           <div class="p-head"><span class="p-name">3개월 패스</span><span class="p-price">69,000원<small>/3개월</small></span></div>
           <div class="p-desc">월 23,000원. 여러 곳을 동시에 준비할 때.</div>
-          <ul><li>1개월 패스의 모든 기능</li><li>공고별 프로젝트 분리 저장</li><li>연봉 협상 시나리오</li></ul>
+          <ul><li>1개월 패스의 모든 기능</li><li>공고별 프로젝트 분리 저장 <span class="tiny faint">출시 예정</span></li><li>연봉 협상 시나리오</li></ul>
         </div>
         <div class="plan">
           <div class="p-head"><span class="p-name">기업별 벼락치기 팩</span><span class="p-price">19,000원<small>/건</small></span></div>
           <div class="p-desc">1차 실무 면접 직전, 해당 직무 기출 트렌드 집중.</div>
-          <ul><li>기업·직무별 압박 질문 세트</li><li>최근 1년 질문 트렌드 요약</li><li>면접 전날 90분 코스</li></ul>
+          <ul><li>기업·직무별 압박 질문 세트</li><li>최근 1년 질문 트렌드 요약 <span class="tiny faint">출시 예정</span></li><li>면접 전날 90분 코스 <span class="tiny faint">출시 예정</span></li></ul>
         </div>
       </div>
       <p class="price-note">베타 기간에는 내장 엔진으로 전 기능을 무료로 씁니다. 정식 출시 후 무료 플랜은 핵심 질문 3개 · 모의면접 1회입니다.<br>결제 연동은 정식 출시 시 제공됩니다. 베타 기간에는 결제가 발생하지 않습니다.</p>
-      <p class="price-note" style="margin-top:8px">정식 출시되면 이 앱에서 알려드립니다.</p>
+      <p class="price-note" style="margin-top:8px">표시된 가격은 정식 출시 예정가입니다. 베타 기간에는 어떤 결제도 발생하지 않습니다.</p>
     </div>
     <div class="modal-foot">
       <button class="btn btn-ghost" data-close>닫기</button>
@@ -1815,7 +1815,7 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
         { k: '불량률 · Cpk', terms: ['불량', 'Cpk', '품질', 'SPC'], probe: '불량률을 낮춘 뒤 공정능력지수는 어떻게 변했고, 관리도로 확인한 근거는 무엇입니까?', why: '품질 안정성' },
         { k: '에너지밀도 · 저항', terms: ['에너지밀도', '저항', '용량', '출력'], probe: '에너지밀도와 저항을 동시에 개선했다면, 어느 쪽을 희생하지 않았다는 근거는 무엇입니까?', why: '성능 트레이드오프' },
         { k: '사이클 수명', terms: ['수명', '사이클', '열화', '용량유지'], probe: '수명 시험 결과를 몇 개 셀, 어떤 조건으로 확인했고 편차는 어느 정도였습니까?', why: '신뢰성 데이터의 신뢰도' },
-        { k: '파일럿→양산 리드타임', terms: ['파일럿', '양산', '스케일업', '리드타임'], probe: '랩 결과가 파일럿에서 재현되지 않은 경험이 있습니까? 어떤 조건이 달라졌고 어떻게 보정했습니까?', why: '양산 이관 능력' }
+        { k: '파일럿→양산 리드타임', terms: ['파일럿', '양산', '스케일업', '리드타임'], probe: '파일럿에서 양산으로 넘어가는 리드타임을 줄인 수치와, 양산에서 새로 생긴 변수를 어떻게 관리했습니까?', why: '양산 이관 능력' }
       ],
       pressures: [
         { q: '실험실 결과가 파일럿에서 재현되지 않은 경험이 있습니까? 어떤 조건이 달라졌고 어떻게 보정했습니까?', intent: '스케일업 리스크를 이해하는지 봅니다.' },
@@ -1988,14 +1988,59 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
   function round(n) { return Math.round(n); }
   function sum(a) { return a.reduce(function (x, y) { return x + y; }, 0); }
   function uniq(a) { var s = new Set(); return a.filter(function (x) { if (!x || s.has(x)) return false; s.add(x); return true; }); }
-  function hasJong(w) {
-    var s = String(w || '').trim();
-    if (!s) return false;
-    var c = s.charCodeAt(s.length - 1);
-    if (c < 0xAC00 || c > 0xD7A3) return false;
-    return (c - 0xAC00) % 28 !== 0;
+  /* 조사는 마지막 글자의 '읽는 소리'로 정합니다.
+     · 영문 약어는 알파벳 이름의 받침으로 (Python은 / SQL을)
+     · 숫자는 읽는 소리로 (3은→삼, 7은→칠)
+     · %는 '퍼센트'로
+     · 괄호로 끝나면 안쪽 글자(한글이면 그 글자, 영문이면 앞의 한글)로 — "수율 (Yield)은"
+     · 말줄임표·따옴표 같은 꼬리표는 떼고 판정 (…”, …) */
+  var JONG_LATIN = { f: 1, l: 1, m: 1, n: 1, r: 1, s: 1, x: 1 };
+  var DIGIT_READ = '영일이삼사오육칠팔구';
+  function josaStem(w) {
+    var s = String(w == null ? '' : w).trim();
+    if (!s) return '';
+    for (var i = 0; i < 3; i++) {
+      /* 마지막 괄호 묶음은 먼저 처리합니다. "수율 (Yield)"은 안쪽이 영문이라 앞의 '수율'을 기준으로. */
+      var m = s.match(/^(.*?)\s*[\(\[]([^\)\]]*)[\)\]]$/);
+      if (m) {
+        s = /[가-힣]/.test(m[2]) ? m[2].trim() : m[1].trim();
+        if (!s) return '';
+        continue;
+      }
+      s = s.replace(/[”’"'」』】…\.\s]+$/, '').trim();
+      if (/[\]\)\}]$/.test(s)) { s = s.slice(0, -1).trim(); continue; }
+      break;
+    }
+    return s;
   }
-  function josa(w, a, b) { return w + (hasJong(w) ? a : b); }
+  function josaJong(w) {
+    var s = josaStem(w);
+    if (!s) return false;
+    var ch = s.charAt(s.length - 1);
+    var c = ch.charCodeAt(0);
+    if (c >= 0xAC00 && c <= 0xD7A3) return (c - 0xAC00) % 28 !== 0;
+    if (ch === '%' || ch === '％') return false;
+    if (/[0-9]/.test(ch)) {
+      var d = DIGIT_READ.charAt(+ch);
+      return (d.charCodeAt(0) - 0xAC00) % 28 !== 0;
+    }
+    if (/[A-Za-z]/.test(ch)) return !!JONG_LATIN[ch.toLowerCase()];
+    return false;
+  }
+  function hasJong(w) { return josaJong(w); }
+  /* ㄹ 받침은 '으로'가 아니라 '로'를 씁니다 (7년 8개월로). */
+  function josaRo(w) {
+    var s = josaStem(w);
+    var c = s ? s.charCodeAt(s.length - 1) : 0;
+    var jong = (c >= 0xAC00 && c <= 0xD7A3) ? (c - 0xAC00) % 28 : 0;
+    return w + ((jong === 0 || jong === 8) ? '로' : '으로');
+  }
+  function josa(w, a, b) {
+    if (a === '으로' && b === '로') return josaRo(w);
+    return w + (josaJong(w) ? a : b);
+  }
+  function josaIeot(w) { return josaJong(w) ? '이었' : '였'; }
+  function josaIrago(w) { return josaJong(w) ? '이라고' : '라고'; }
   function truncate(s, n) {
     s = String(s || '').trim();
     return s.length > n ? s.slice(0, n - 1).trim() + '…' : s;
@@ -2119,22 +2164,28 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
     return { top: top, all: scores, share: top.score / total };
   }
 
+  /* 국내 공고의 흔한 표기 "5년 이상"(문장 끝)도 연차 요건으로 읽습니다.
+     예전에는 뒤에 '경력/실무/경험/재직'이 있어야만 인식해, "공정 엔지니어 5년 이상"을 0년으로 봤습니다. */
   function findYears(text) {
-    var m = String(text || '').match(/(\d{1,2})\s*년\s*(이상|이상의)?\s*(경력|실무|경험|재직)/);
-    if (m) return parseInt(m[1], 10);
-    var m2 = String(text || '').match(/(경력|실무)\s*(\d{1,2})\s*년/);
+    var t = String(text || '');
+    var m = t.match(/(^|[^\d])(\d{1,2})\s*년\s*(이상|이상의)/);
+    if (m) return parseInt(m[2], 10);
+    var m2 = t.match(/(경력|실무)\s*(\d{1,2})\s*년/);
     if (m2) return parseInt(m2[2], 10);
     return 0;
   }
 
   function tenureMonths(text) {
     var total = 0;
+    var now = new Date();
+    var nowY = now.getFullYear(), nowM = now.getMonth() + 1;
     var re = /(20\d{2})\s*[.\-\/년]\s*(\d{1,2})?\s*[~–\-—→]+\s*(현재|20\d{2})\s*[.\-\/년]?\s*(\d{1,2})?/g;
     var m;
     while ((m = re.exec(text)) !== null) {
       var sy = +m[1], sm = m[2] ? +m[2] : 1;
-      var ey = m[3] === '현재' ? 2026 : +m[3];
-      var em = m[3] === '현재' ? 11 : (m[4] ? +m[4] : 12);
+      /* '현재'는 기기에 설정된 오늘 날짜로 계산합니다 (2026-11 고정이었음). */
+      var ey = m[3] === '현재' ? nowY : +m[3];
+      var em = m[3] === '현재' ? nowM : (m[4] ? +m[4] : 12);
       var mo = (ey - sy) * 12 + (em - sm);
       if (mo > 0 && mo < 600) total += mo;
     }
@@ -2265,6 +2316,17 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
           return card;
         });
       }
+      /* 마지막 결과 복원 — 모양이 깨진 저장값은 무시합니다. */
+      if (d.fit && typeof d.fit === 'object' && !Array.isArray(d.fit) &&
+          typeof d.fit.score === 'number' && d.fit.coverage && Array.isArray(d.fit.questions)) {
+        state.fit = d.fit;
+      }
+      if (d.drill && typeof d.drill === 'object' && !Array.isArray(d.drill) && d.drill.claim) {
+        state.drill = d.drill;
+      }
+      if (d.sens && typeof d.sens === 'object' && !Array.isArray(d.sens) && d.sens.category) {
+        state.sens = d.sens;
+      }
     } catch (e) { /* corrupted store: start clean */ }
   }
 
@@ -2295,7 +2357,11 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
         sessions: state.sessions,
         role: state.role,
         company: state.company,
-        cards: state.cards.slice(0, 40)
+        cards: state.cards.slice(0, 40),
+        /* 현재 결과도 저장합니다. 새로고침해도 적합도·드릴·민감질문 결과가 빈 화면으로 돌아가지 않게. */
+        fit: snapshotOf(state.fit),
+        drill: snapshotOf(state.drill),
+        sens: snapshotOf(state.sens)
       }));
     } catch (e) { /* quota or private mode — keep running */ }
   }
@@ -2355,11 +2421,25 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
      --------------------------------------------------------- */
   var JD_NOISE = /(회사\s*소개|복지|혜택|근무\s*지|근무지|채용\s*절차|전형|지원\s*방법|마감|급여|퇴직금|4대\s*보험|점심|간식|워크숍|리프레시|휴가|수당|스톡옵션|조직\s*소개|비전|인재상)/;
 
+  /* JD의 섹션 라벨. '우대 사항'을 필수 요건과 같은 무게로 세면
+     우대 항목이 탈락 요인(Gap)처럼 보이고, 커버리지 분모도 부풀려집니다. */
+  function sectionOfLine(line) {
+    var t = tidyClaim(line).replace(/[:：]\s*$/, '').trim();
+    var core = t.replace(/^[\[\(【]\s*/, '').replace(/\s*[\]\)】]$/, '').trim();
+    if (/^(우대\s*사항|우대\s*조건|우대|preferred|nice\s*to\s*have)$/i.test(core)) return 'preferred';
+    if (/^(자격\s*요건|지원\s*자격|필수\s*요건|필수\s*사항|요구\s*사항|자격|required)$/i.test(core)) return 'required';
+    if (/^(주요\s*업무|담당\s*업무|업무\s*내용|직무\s*기술|모집\s*분야|채용\s*포지션)$/i.test(core)) return 'duty';
+    return '';
+  }
+
   function extractRequirements(jd) {
-    var lines = splitLines(jd);
+    var lines = clean(jd).split(/\n/);
     var cands = [];
+    var section = 'etc';
     lines.forEach(function (line, i) {
       var s = tidyClaim(line);
+      var sect = sectionOfLine(s);
+      if (sect) { section = sect; return; }
       if (s.length < 5 || s.length > 220) return;
       if (JD_NOISE.test(s)) return;
       if (!/[가-힣]/.test(s)) return;
@@ -2369,14 +2449,14 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
       if (/\d/.test(s)) score += 1;
       if (/(\d{1,2}\s*년|\d+\s*개월)\s*(이상)?/.test(s)) score += 2;
       if (/[·•]/.test(line)) score += 1;
-      cands.push({ text: s, score: score, order: i });
+      cands.push({ text: s, score: score, order: i, preferred: section === 'preferred' });
     });
     // if bullets are merged into one long paragraph, split by · and sentence
     if (cands.length < 3) {
       splitSentences(jd).forEach(function (s, i) {
         var t = tidyClaim(s);
         if (t.length >= 8 && t.length <= 200 && /[가-힣]/.test(t) && !JD_NOISE.test(t)) {
-          cands.push({ text: t, score: 1, order: 100 + i });
+          cands.push({ text: t, score: 1, order: 100 + i, preferred: false });
         }
       });
     }
@@ -2393,7 +2473,7 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
       });
       if (!dup) picked.push(c);
     });
-    return picked.map(function (p) { return { text: p.text, order: p.order, score: p.score }; });
+    return picked.map(function (p) { return { text: p.text, order: p.order, score: p.score, preferred: !!p.preferred }; });
   }
 
   function reqKey(reqText) {
@@ -2423,10 +2503,11 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
     return terms.slice(0, 8);
   }
 
-  function bestEvidence(resume, terms) {
+  function bestEvidence(resume, terms, used) {
     var lines = splitLines(resume);
     var best = null, bestScore = 0;
     lines.forEach(function (line) {
+      if (used && used[line]) return;   /* 같은 문장을 여러 요구의 근거로 재사용하지 않습니다. */
       var lower = line.toLowerCase();
       var hits = terms.filter(function (t) { return lower.indexOf(t.key) !== -1; });
       if (!hits.length) return;
@@ -2438,7 +2519,7 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
       var score = hits.length * 3 + ms * 5
         + (/(성과|개선|증가|절감|단축|확보|달성|성장|전환|수율|매출|불량|리드타임)/.test(line) ? 3 : 0)
         + Math.min(line.length / 140, 1);
-      if (score > bestScore) { bestScore = score; best = { text: line.replace(/^[-•·▪◦]\s*/, ''), hits: hits.map(function (h) { return h.label; }) }; }
+      if (score > bestScore) { bestScore = score; best = { text: line.replace(/^[-•·▪◦]\s*/, ''), hits: hits.map(function (h) { return h.label; }), metrics: ms, usedKey: line }; }
     });
     return best;
   }
@@ -2447,16 +2528,25 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
     var persona = PERSONAS[personaId] || PERSONAS.lead;
     var roleRes = resolveRole(jd, resume, roleSetting);
     var roleKpis = roleKpiCheck(roleRes.role, resume);
-    var reqs = extractRequirements(jd);
+    var allReqs = extractRequirements(jd);
+    var reqReqs = allReqs.filter(function (r) { return !r.preferred; });
+    var prefReqs = allReqs.filter(function (r) { return r.preferred; });
+    /* 우대 항목만 있는 공고는 우대를 필수로 승격해 분석이 비지 않게 합니다. */
+    if (!reqReqs.length) {
+      reqReqs = allReqs.map(function (r) { return { text: r.text, order: r.order, score: r.score, preferred: false }; });
+      prefReqs = [];
+    }
+    var reqs = reqReqs;
     if (!reqs.length) {
-      reqs = [{ text: jd.trim().split(/\n/)[0] || '직무 수행 역량', order: 0, score: 1 }];
+      reqs = [{ text: jd.trim().split(/\n/)[0] || '직무 수행 역량', order: 0, score: 1, preferred: false }];
     }
     var resumeLower = resume.toLowerCase();
     var candYears = findYears(resume);
     var tenure = tenureMonths(resume);
     if (!candYears && tenure) candYears = Math.round(tenure / 12 * 10) / 10;
 
-    var analyzed = reqs.map(function (r) {
+    var usedEvidenceLines = {};
+    function matchRequirement(r, withEvidence) {
       var terms = reqTerms(r.text);
       var hits = terms.filter(function (t) { return resumeLower.indexOf(t.key) !== -1; });
       var ratio = terms.length ? hits.length / terms.length : 0;
@@ -2465,13 +2555,16 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
       var strongHit = hits.some(function (h) {
         return DOMAINS.some(function (d) { return d.terms.indexOf(h.label) !== -1; });
       });
+      var ev = withEvidence ? bestEvidence(resume, terms, usedEvidenceLines) : null;
+      /* 단어 하나(예: '공정'）가 걸렸다는 이유만으로 근거 확인 처리하지 않습니다.
+         최소 두 용어가 맞거나, 한 용어라도 요구 비중이 높고 성과 수치가 붙어 있을 때만 인정합니다. */
       var matched = yearsOk
-        || (hits.length >= 1 && (ratio >= 0.42 || (strongHit && ratio >= 0.28) || (hits.length >= 2 && terms.length <= 5)));
-      var ev = null;
+        || (hits.length >= 2 && (strongHit || ratio >= 0.42))
+        || (hits.length >= 1 && strongHit && ratio >= 0.5 && ev && ev.metrics > 0);
       if (yearsOk) ev = { text: '경력 ' + fmtYears(candYears, tenure) + ' — 요구 ' + needYears + '년 이상', hits: hits.map(function (h) { return h.label; }), source: 'years' };
-      else if (matched) {
-        ev = bestEvidence(resume, terms);
-        if (ev) ev.source = 'resume';
+      else if (matched && ev) {
+        ev.source = 'resume';
+        if (ev.usedKey) usedEvidenceLines[ev.usedKey] = true;
       }
       return {
         req: r.text,
@@ -2481,9 +2574,13 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
         ratio: ratio,
         matched: matched,
         yearsOk: yearsOk,
-        evidence: ev
+        evidence: ev,
+        preferred: !!r.preferred
       };
-    });
+    }
+
+    var analyzed = reqs.map(function (r) { return matchRequirement(r, true); });
+    var prefAnalyzed = prefReqs.map(function (r) { return matchRequirement(r, false); });
 
     var matches = analyzed.filter(function (a) { return a.matched; });
     var gaps = analyzed.filter(function (a) { return !a.matched; });
@@ -2529,19 +2626,20 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
       };
     });
 
-    var gapItems = gaps.slice(0, 5).map(function (a) {
+    var gapItems = gaps.slice(0, 5).map(function (a, gi) {
       return {
         key: a.key,
         req: a.req,
         note: '공고가 요구하는 ' + josa(a.key, '이', '가') + ' 경력기술서에서 확인되지 않습니다. “배우겠습니다”로는 방어되지 않습니다.',
-        strategy: gapStrategy(a, domJ),
+        strategy: gapStrategy(a, domJ, gi),
         plan: gapPlan(a),
-        question: gapQuestion(a.key, persona.id, intensity)
+        question: gapQuestion(a.key, persona.id, intensity, gi)
       };
     });
 
     var questions = [];
     var usedEvidence = {};
+    var evIdx = 0;
     function pushQuestion(q, intent, tag) {
       if (!q) return;
       if (questions.some(function (x) { return x.q === q; })) return;
@@ -2564,11 +2662,11 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
       var evKey = truncate(quote, 60);
       if (usedEvidence[evKey]) return;
       usedEvidence[evKey] = true;
-      pushQuestion(evidenceQuestion(truncate(quote, 90), a.key, persona.id),
+      pushQuestion(evidenceQuestion(truncate(quote, 90), a.key, persona.id, evIdx++),
         '이 수치가 본인 기여인지, 기준선이 있는지 확인하려는 질문입니다.', a.key);
     });
-    gaps.slice(0, 3).forEach(function (a) {
-      pushQuestion(gapQuestion(a.key, persona.id, intensity),
+    gaps.slice(0, 3).forEach(function (a, gi) {
+      pushQuestion(gapQuestion(a.key, persona.id, intensity, gi),
         '직무 간극을 인정하는지, 메울 순서를 구체적으로 말하는지 봅니다.', a.key);
     });
     var fillers = persona.id === 'cfo' ? [
@@ -2605,7 +2703,7 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
       role: { id: roleRes.role.id, label: roleRes.role.label, short: roleRes.role.short, mode: roleRes.mode },
       roleKpis: roleKpis,
       verdict: verdict,
-      coverage: { matched: matches.length, total: analyzed.length, pct: round(coverage * 100) },
+      coverage: { matched: matches.length, total: analyzed.length, pct: round(coverage * 100), preferredMatched: prefAnalyzed.filter(function (a) { return a.matched; }).length, preferredTotal: prefAnalyzed.length },
       metrics: {
         resume: rMetrics.length,
         jd: jMetrics.length,
@@ -2620,6 +2718,9 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
       years: { candidate: candYears, required: reqYears, tenure: tenure },
       strengths: strengths,
       gaps: gapItems,
+      preferred: prefAnalyzed.map(function (a) {
+        return { text: a.req, key: a.key, matched: a.matched, hits: a.hits, yearsOk: a.yearsOk };
+      }),
       questions: questions.slice(0, 6),
       rebuttals: rebuttals,
       script: script,
@@ -2634,27 +2735,34 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
     };
   }
 
-  function gapStrategy(a, domJ) {
+  /* Gap 보완 전략이 세 문단 내리 같은 문장이 되지 않도록, 두 번째 Gap부터는
+     접근 축을 바꿔 답변 각도를 지정합니다. */
+  var GAP_ANGLES = [
+    { head: '', tail: '' },
+    { head: '대체 경험부터 답하세요. ', tail: ' 답변은 가장 가까운 인접 사례 1건 → 공통 문제 구조 → 90일 계획 순서로 세 문장에 담으세요.' },
+    { head: '검증 지표부터 정하세요. ', tail: ' 첫 90일 안에 확인할 지표를 숫자로 먼저 제시하면 신뢰가 올라갑니다.' },
+    { head: '즉시성으로 답하세요. ', tail: ' 지금 바로 할 수 있는 부분과 6개월 뒤에 할 수 있는 부분을 나눠 말하세요.' }
+  ];
+  function gapStrategy(a, domJ, idx) {
     var key = a.key;
+    var angle = GAP_ANGLES[Math.abs(idx || 0) % GAP_ANGLES.length];
+    var body;
     if (/SQL|데이터|분석|지표|BI|대시보드/i.test(key)) {
-      return josa(key, '은', '는') + ' 도구 숙련보다 “지표를 정의하고 의사결정에 연결한 사례”로 증명해야 합니다. 기존 업무에서 만든 지표·대시보드·의사결정 사례를 1건 정리하고, 90일 안에 현재 공고의 핵심 지표 3개를 직접 정의해 보겠다는 계획으로 답하세요.';
+      body = josa(key, '은', '는') + ' 도구 숙련보다 “지표를 정의하고 의사결정에 연결한 사례”로 증명해야 합니다. 기존 업무에서 만든 지표·대시보드·의사결정 사례를 1건 정리하고, 90일 안에 현재 공고의 핵심 지표 3개를 직접 정의해 보겠다는 계획으로 답하세요.';
+    } else if (/리텐션|A\/B|실험|코호트/i.test(key)) {
+      body = josa(key, '은', '는') + ' “돌려본 횟수”로 증명해야 합니다. 기존 업무에서 가설을 세우고 지표를 비교한 실험 1건을 정리하고, 첫 90일에는 리텐션 개선 가설 2개를 직접 검증하겠다고 답하세요.';
+    } else if (/CRM|재구매|푸시|리워드/i.test(key)) {
+      body = 'CRM은 툴 경험보다 캠페인 성과로 증명합니다. 기존 고객 접점 캠페인의 대상·메시지·성과를 1건 정리하고, 첫 분기에 재구매 시나리오 1개를 직접 운영하겠다고 제시하세요.';
+    } else if (/B2C|그로스|퍼널|앱/i.test(key)) {
+      body = 'B2B 경험을 B2C 언어로 번역하세요. 리드→가입, 계약→구매, 파이프라인→리텐션으로 바꿔 같은 퍼널 문제를 다뤘음을 보여주고, 첫 90일에는 현재 서비스의 퍼널 단계별 전환율을 직접 진단하겠다고 제시하세요.';
+    } else if (/스케일업|파일럿|양산|공정|수율|품질/i.test(key)) {
+      body = '실험실 결과와 양산 조건의 차이를 설명하는 것이 핵심입니다. 파일럿에서 잡은 변수와 양산에서 새로 생긴 변수를 구분해 말하고, 초기 90일에는 기존 라인의 불량 데이터를 먼저 확보해 개선 우선순위를 세우겠다고 답하세요.';
+    } else if (/리드|조직|채용|평가|HR|컬처/i.test(key)) {
+      body = key + ' 경험은 “제도 운영”보다 “조직 변화 사례”로 증명해야 합니다. 기존 경험 중 사람을 설득해 행동을 바꾼 사례 하나를 골라, 진단→개입→측정 순서로 정리하세요.';
+    } else {
+      body = key + ' 요구는 현재 경력에서 가장 가까운 인접 경험을 찾아 연결해야 합니다. 완전히 같은 일을 했다고 말하기보다, 같은 문제 구조(예: 전환·효율·품질)를 다룬 사례를 골라 90일 학습 계획과 함께 제시하세요.';
     }
-    if (/리텐션|A\/B|실험|코호트/i.test(key)) {
-      return josa(key, '은', '는') + ' “돌려본 횟수”로 증명해야 합니다. 기존 업무에서 가설을 세우고 지표를 비교한 실험 1건을 정리하고, 첫 90일에는 리텐션 개선 가설 2개를 직접 검증하겠다고 답하세요.';
-    }
-    if (/CRM|재구매|푸시|리워드/i.test(key)) {
-      return 'CRM은 툴 경험보다 캠페인 성과로 증명합니다. 기존 고객 접점 캠페인의 대상·메시지·성과를 1건 정리하고, 첫 분기에 재구매 시나리오 1개를 직접 운영하겠다고 제시하세요.';
-    }
-    if (/B2C|그로스|퍼널|앱/i.test(key)) {
-      return 'B2B 경험을 B2C 언어로 번역하세요. 리드→가입, 계약→구매, 파이프라인→리텐션으로 바꿔 같은 퍼널 문제를 다뤘음을 보여주고, 첫 90일에는 현재 서비스의 퍼널 단계별 전환율을 직접 진단하겠다고 제시하세요.';
-    }
-    if (/스케일업|파일럿|양산|공정|수율|품질/i.test(key)) {
-      return '실험실 결과와 양산 조건의 차이를 설명하는 것이 핵심입니다. 파일럿에서 잡은 변수와 양산에서 새로 생긴 변수를 구분해 말하고, 초기 90일에는 기존 라인의 불량 데이터를 먼저 확보해 개선 우선순위를 세우겠다고 답하세요.';
-    }
-    if (/리드|조직|채용|평가|HR|컬처/i.test(key)) {
-      return key + ' 경험은 “제도 운영”보다 “조직 변화 사례”로 증명해야 합니다. 기존 경험 중 사람을 설득해 행동을 바꾼 사례 하나를 골라, 진단→개입→측정 순서로 정리하세요.';
-    }
-    return key + ' 요구는 현재 경력에서 가장 가까운 인접 경험을 찾아 연결해야 합니다. 완전히 같은 일을 했다고 말하기보다, 같은 문제 구조(예: 전환·효율·품질)를 다룬 사례를 골라 90일 학습 계획과 함께 제시하세요.';
+    return angle.head + body + angle.tail;
   }
 
   function gapPlan(a) {
@@ -2668,8 +2776,20 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
     return '가장 가까운 인접 경험을 정리하고, 첫 90일 안에 검증 지표로 확인받겠습니다.';
   }
 
-  function gapQuestion(key, personaId, intensity) {
+  function gapQuestion(key, personaId, intensity, idx) {
     var hard = intensity === 'hard';
+    var angle = Math.abs(idx || 0) % 4;
+    /* 첫 Gap은 페르소나별 문형, 두 번째부터는 질문 각도를 바꿉니다.
+       같은 문형이 세 번 반복되던 문제를 막습니다. */
+    if (angle === 1) {
+      return josa(key, '은', '는') + ' 직접 경험이 없습니다. 대신 가장 가까운 인접 경험이 무엇이고, 왜 같은 문제 구조라고 보십니까?';
+    }
+    if (angle === 2) {
+      return josa(key, ' 경험이', ' 경험이') + ' 이력서에서 확인되지 않습니다. 입사 후 90일 안에 이 역량을 확인할 수 있는 검증 지표를 숫자로 정한다면 무엇입니까?';
+    }
+    if (angle === 3) {
+      return josa(key, '을', '를') + ' 지금 바로 할 수 있는 부분과 6개월 뒤에 할 수 있는 부분으로 나눠 말씀해 주세요.';
+    }
     if (personaId === 'cfo') {
       return josa(key, '이', '가') + ' 비어 있을 때 입사 후 6개월 매출·비용에 어떤 리스크가 생기는지 숫자로 설명해 주세요. 이 공백을 메우는 데 필요한 투자와 회수 기간은 얼마로 보십니까?';
     }
@@ -2684,12 +2804,12 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
 
   function yearsQuestion(key, have, need, personaId) {
     if (personaId === 'cfo') {
-      return '경력 ' + have + '으로 요구 ' + need + '년을 넘습니다. 그중 ' + josa(key, '과', '와') + ' 직접 관련된 기간에 만든 매출·비용 효과를 숫자로 말씀해 주세요.';
+      return '경력 ' + josa(have, '으로', '로') + ' 요구 ' + need + '년을 넘습니다. 그중 ' + josa(key, '과', '와') + ' 직접 관련된 기간에 만든 매출·비용 효과를 숫자로 말씀해 주세요.';
     }
     if (personaId === 'hr') {
       return '경력 연차는 충분합니다. 이 직무로 옮기려는 이유를 연차가 아니라 역할과 성장 기준으로 설명해 주세요.';
     }
-    return '경력 ' + have + '으로 요구 ' + need + '년을 넘습니다. 그중 이 직무와 직접 관련된 기간은 몇 년이며, 나머지 기간에는 무엇을 하셨습니까?';
+    return '경력 ' + josa(have, '으로', '로') + ' 요구 ' + need + '년을 넘습니다. 그중 이 직무와 직접 관련된 기간은 몇 년이며, 나머지 기간에는 무엇을 하셨습니까?';
   }
 
   /* 인용은 이력서에 실제로 있는 문장만 허용합니다.
@@ -2717,24 +2837,49 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
     return josa(k, '과', '와') + ' 관련해 가장 자신 있는 성과 하나를 고르고, 기준선·결과 수치·본인 기여분을 나눠서 말씀해 주세요.';
   }
 
-  function evidenceQuestion(quote, key, personaId) {
+  function evidenceQuestion(quote, key, personaId, idx) {
     var qtext = String(quote || '');
+    var cite = '이력서에 “' + quote + '”' + josaIrago(quote) + ' 쓰셨습니다. ';
+    /* 같은 인용 문형이 여러 번 반복되지 않도록 두 번째 인용부터는 질문 축을 바꿉니다. */
+    var angle = Math.abs(idx || 0) % 4;
+    if (angle === 1) {
+      return cite + '이 수치는 누가, 어떤 도구로, 어떤 주기로 측정한 것입니까? 측정 방식이 바뀐 구간은 없었습니까?';
+    }
+    if (angle === 2) {
+      return cite + '이 성과에서 본인이 직접 결정한 부분과 팀·외주가 맡은 부분을 나누고, 의사결정 권한이 있던 범위를 기준으로 말씀해 주세요.';
+    }
+    if (angle === 3) {
+      return cite + '이 수치가 좋아진 반면 같은 기간에 나빠진 지표는 없었습니까? 그 트레이드오프를 어떻게 판단했습니까?';
+    }
     if (personaId === 'cfo') {
       if (/수율|불량|품질|공정|라인|캐파|생산성/.test(qtext)) {
-        return '이력서에 “' + quote + '”라고 쓰셨습니다. 이 개선이 원가와 생산량으로 환산하면 얼마입니까? 라인 캐파와 불량 처리 비용을 기준으로 숫자를 만들어 주세요.';
+        return '이력서에 “' + quote + '”' + josaIrago(quote) + ' 쓰셨습니다. 이 개선이 원가와 생산량으로 환산하면 얼마입니까? 라인 캐파와 불량 처리 비용을 기준으로 숫자를 만들어 주세요.';
       }
       if (/CAC|ROAS|CPA|LTV|전환|매출|ARPU/i.test(qtext)) {
-        return '이력서에 “' + quote + '”라고 쓰셨습니다. 이 개선이 매출이나 비용 절감으로 얼마입니까? CAC 절감분과 전환 증가분을 나눠서 금액으로 말씀해 주세요.';
+        return '이력서에 “' + quote + '”' + josaIrago(quote) + ' 쓰셨습니다. 이 개선이 매출이나 비용 절감으로 얼마입니까? CAC 절감분과 전환 증가분을 나눠서 금액으로 말씀해 주세요.';
       }
       if (/고객사|계약|수주|대응|클레임/.test(qtext)) {
-        return '이력서에 “' + quote + '”라고 쓰셨습니다. 이 대응이 매출 유지나 재계약에 어떤 금액 기여를 했는지 말씀해 주세요.';
+        return '이력서에 “' + quote + '”' + josaIrago(quote) + ' 쓰셨습니다. 이 대응이 매출 유지나 재계약에 어떤 금액 기여를 했는지 말씀해 주세요.';
       }
-      return '이력서에 “' + quote + '”라고 쓰셨습니다. 이 성과의 기준선, 측정 기간, 그리고 회사가 얻은 금액 기준 임팩트를 말씀해 주세요. 본인 기여분을 제외한 순수 효과는 얼마입니까?';
+      return '이력서에 “' + quote + '”' + josaIrago(quote) + ' 쓰셨습니다. 이 성과의 기준선, 측정 기간, 그리고 회사가 얻은 금액 기준 임팩트를 말씀해 주세요. 본인 기여분을 제외한 순수 효과는 얼마입니까?';
     }
     if (personaId === 'hr') {
-      return '이력서에 “' + quote + '”라고 쓰셨습니다. 이 성과를 만들 때 주변의 반대나 이해관계 충돌은 없었습니까? 어떻게 설득했고, 갈등이 생겼을 때 어떤 기준으로 정리하셨습니까?';
+      return '이력서에 “' + quote + '”' + josaIrago(quote) + ' 쓰셨습니다. 이 성과를 만들 때 주변의 반대나 이해관계 충돌은 없었습니까? 어떻게 설득했고, 갈등이 생겼을 때 어떤 기준으로 정리하셨습니까?';
     }
-    return '이력서에 “' + quote + '”라고 쓰셨습니다. 이 수치의 기준선과 측정 기간, 팀·대행사 기여분을 제외한 본인 몫을 분리해서 설명해 주세요.';
+    return '이력서에 “' + quote + '”' + josaIrago(quote) + ' 쓰셨습니다. 이 수치의 기준선과 측정 기간, 팀·대행사 기여분을 제외한 본인 몫을 분리해서 설명해 주세요.';
+  }
+
+  /* 5분 실전 통화용 인용 질문. 적합도 질문(기준선·기간·본인 몫)과 같은 문장이 되지 않도록
+     같은 인용문에 다른 축(가설·재현·반복 가능성)을 물습니다. */
+  function quickEvidenceQuestion(quote, key, personaId) {
+    var tail = '”' + josaIrago(quote) + ' 쓰셨습니다. ';
+    if (personaId === 'cfo') {
+      return '이력서에 “' + quote + tail + '이 수치가 다음 분기에도 반복될 수 있는지, 어떤 지표로 확인하시겠습니까?';
+    }
+    if (personaId === 'hr') {
+      return '이력서에 “' + quote + tail + '이 방식을 다른 팀에도 적용한 적이 있습니까? 설득 과정에서 갈등은 어떻게 정리하셨습니까?';
+    }
+    return '이력서에 “' + quote + tail + '이 성과를 만들 때 가장 크게 틀렸던 가설과, 어떤 데이터로 수정했는지 말씀해 주세요.';
   }
 
   function buildRebuttals(personaId, rMetrics, gaps, tenure, sameDomain, domR, domJ, resume) {
@@ -2930,7 +3075,7 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
   function demoDrillQuestion(stage, claim, prev, evals) {
     var c = truncate(clean(claim).replace(/\s+/g, ' '), 96);
     if (stage === 1) {
-      return '이력서에 “' + c + '”라고 쓰셨습니다. 이 성과에서 본인이 직접 기획하고 실행한 액션은 무엇이며, 팀·에이전시·시스템이 만든 몫은 어디까지입니까? 의사결정 권한이 있던 범위를 기준으로 나눠서 말씀해 주세요.';
+      return '이력서에 “' + c + '”' + josaIrago(c) + ' 쓰셨습니다. 이 성과에서 본인이 직접 기획하고 실행한 액션은 무엇이며, 팀·에이전시·시스템이 만든 몫은 어디까지입니까? 의사결정 권한이 있던 범위를 기준으로 나눠서 말씀해 주세요.';
     }
     if (stage === 2) {
       var prevText = clean(prev || '');
@@ -3076,9 +3221,13 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
     var t = clean(raw);
     var ym = t.match(/(\d+)\s*년\s*(\d+)\s*개월/);
     var dm = t.match(/(\d+|[한두세네다섯])\s*(년|개월)/);
-    var cm = t.match(/(\d+|[한두세네다섯])\s*(곳|번|군데|회사)/);
+    /* '곳/군데/회사'만 근무한 회사 수입니다. '번'은 이직 횟수라서
+       "두 번 옮겼습니다"를 "2곳에서 근무"로 바꾸면 3곳으로 오해됩니다. */
+    var cm = t.match(/(\d+|[한두세네다섯])\s*(곳|군데|회사)/);
+    var bm = t.match(/(\d+|[한두세네다섯])\s*번/);
     var dur = ym ? (korNum(ym[1]) + '년 ' + ym[2] + '개월') : (dm ? korNum(dm[1]) + dm[2] : '');
     var cnt = cm ? korNum(cm[1]) : 0;
+    var moves = bm ? korNum(bm[1]) : 0;
     if (cat === 'gap') {
       if (dm) return dur + ' 정도의 공백이 있었던 것은 사실입니다.';
       return '공백이 있었다는 지적은 사실입니다.';
@@ -3088,12 +3237,21 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
       return won ? '현재 총 보상과 희망 수준은 ' + won[0].replace(/\s+/g, '') + ' 기준으로 말씀드릴 수 있습니다.' : '희망 수준은 숫자로 먼저 말씀드리겠습니다.';
     }
     if (cat === 'short') {
-      return dm ? '재직 기간이 ' + dur + '이었습니다.' : '재직 기간이 길지 않았다는 점은 사실입니다.';
+      return dm ? '재직 기간이 ' + dur + josaIeot(dur) + '습니다.' : '재직 기간이 길지 않았다는 점은 사실입니다.';
     }
-    if (cat === 'exit') return '퇴사 사유가 있었다는 점은 사실입니다.';
+    if (cat === 'exit') {
+      if (dur) return dur + ' 근무한 뒤 퇴사했습니다.';
+      if (/(구조조정|정리해고|권고사직|폐업|합병|M&A|인수)/.test(t)) return '조직 개편으로 역할이 없어진 것이 사실입니다.';
+      if (/(건강|치료|수술|병원|재활|질환|아팠|아프)/.test(t)) return '건강 문제로 퇴사한 것이 사실입니다.';
+      if (/(가족|육아|간병|부모|출산)/.test(t)) return '가족 일정으로 퇴사한 것이 사실입니다.';
+      if (/(상사|팀장|리더|사람|갈등|정치|구조)/.test(t)) return '의사결정 구조 문제로 퇴사한 것이 사실입니다.';
+      return '퇴사 사유는 [구조·건강·가족 중 해당 사유]로 정리해 말씀드리겠습니다.';
+    }
     if (dur && cnt) return dur + ' 동안 ' + cnt + '곳에서 근무했습니다.';
-    if (dur) return dur + ' 동안 근무했습니다.';
+    if (dur && moves) return dur + ' 동안 이직을 ' + moves + '번 했습니다.';
     if (cnt) return cnt + '곳에서 근무했습니다.';
+    if (moves) return '이직을 ' + moves + '번 했습니다.';
+    if (dur) return dur + ' 동안 근무했습니다.';
     return '이직이 잦았다는 지적은 사실입니다.';
   }
 
@@ -3132,23 +3290,52 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
     }
 
     var script = [];
+    /* 입력에 없는 사실을 단정하지 않습니다. 확인되지 않은 부분은 [대괄호]로 남깁니다. */
+    var hasMetric = scored.length > 0;
+    var payCue = /(연봉|처우|보상|급여|돈|페이)/.test(raw);
+    var titleCue = /(직함|타이틀|직급|포지션|역할)/.test(raw);
+    var famCue = /(아이|아기|육아|출산|자녀|양육|가족|부모|간병|돌봄)/.test(raw);
+    var healthCue = /(건강|치료|수술|병원|재활|질환|아팠|아프|휴직|몸이)/.test(raw);
+    var reorgCue = /(구조조정|정리해고|권고사직|폐업|합병|M&A|인수)/.test(raw);
     if (cat.id === 'frequent') {
+      var early = [];
+      /* 보상은 reason 문장이 '역할·시장 기준'과 함께 한 번만 말합니다.
+         '연봉이 낮아서'를 그대로 반복하면 바로 옆의 금지 표현 안내와 모순됩니다. */
+      if (titleCue) early.push('직함');
       script.push({ label: '사실', text: fact });
-      script.push({ label: '기준', text: '옮길 때마다 기준이 달랐던 것은 맞습니다. 초반에는 처우와 타이틀이 기준이었습니다. ' + reason + ' 지금은 그 기준을 더 먼저 확인하고 지원합니다.' });
-      script.push({ label: '증거', text: '가장 짧았던 재직에서도 ' + metricTxt + '라는 결과를 남겼습니다. 이직 횟수보다, 나갈 때 남긴 결과로 봐 주시면 좋겠습니다.' });
-      script.push({ label: '이번 선택', text: '이번에는 최소 3년을 기준으로 보고 있습니다. ' + focus + '에서 맡을 과제의 범위와 의사결정 권한이 이번 선택의 핵심입니다.' });
+      script.push({ label: '기준', text: '옮길 때마다 기준이 달랐던 것은 맞습니다. ' + (early.length ? '초반에는 ' + early.join('·') + '도 기준 중 하나였습니다. ' : '') + reason + ' 지금은 그 기준을 더 먼저 확인하고 지원합니다.' });
+      script.push({
+        label: '증거',
+        text: hasMetric
+          ? '가장 짧았던 재직에서도 ' + metricTxt + '라는 결과를 남겼습니다. 이직 횟수보다, 나갈 때 남긴 결과로 봐 주시면 좋겠습니다.'
+          : '가장 짧았던 재직에서 끝낸 일을 한 가지 골라 [결과 수치]로 말씀드리겠습니다. 이직 횟수보다, 나갈 때 남긴 결과로 봐 주시면 좋겠습니다.'
+      });
+      script.push({ label: '이번 선택', text: '이번 선택의 기준은 [예: 최소 3년 이상 이어질 역할인지]입니다. ' + focus + '에서 맡을 과제의 범위와 의사결정 권한을 먼저 확인하려고 합니다.' });
     } else if (cat.id === 'short') {
       script.push({ label: '사실', text: fact });
       script.push({ label: '기준', text: '기간이 짧았던 이유는 분명합니다. ' + reason + ' 다만 짧은 기간에 끝낸 일은 분명히 있습니다.' });
-      script.push({ label: '증거', text: '입사 후 첫 3개월 안에 ' + metricTxt + '라는 결과를 만들고, 인수인계 문서까지 남겼습니다. 기간보다 완결성으로 평가받고 싶습니다.' });
+      script.push({
+        label: '증거',
+        text: hasMetric
+          ? '입사 후 첫 3개월 안에 ' + metricTxt + '라는 결과를 남겼습니다. 기간보다 완결성으로 평가받고 싶습니다.'
+          : '입사 후 첫 3개월 안에 [끝낸 일]과 [결과 수치]를 남겼습니다. 기간보다 완결성으로 평가받고 싶습니다.'
+      });
       script.push({ label: '이번 선택', text: jdKey === '이 직무'
         ? '이번 직무는 제가 짧게 끝낸 프로젝트들의 방식이 그대로 필요한 자리라고 봤습니다.'
         : '이번 직무는 ' + josa(jdKey, '이', '가') + ' 중심이라, 제가 짧게 끝낸 프로젝트들의 방식이 그대로 필요하다고 봤습니다.' });
     } else if (cat.id === 'exit') {
       script.push({ label: '사실', text: fact });
-      script.push({ label: '기준', text: '퇴사는 사람 문제가 아니라 구조 문제였습니다. ' + reason });
-      script.push({ label: '증거', text: '그 상황에서도 ' + metricTxt + '는 유지했고, 후임자가 바로 이어받을 수 있게 정리했습니다.' });
-      script.push({ label: '이번 선택', text: '이번에는 제가 통제할 수 있는 범위가 명확한 직무를 보고 있습니다. ' + focus + '에서 그 범위를 먼저 확인했습니다.' });
+      script.push({ label: '기준', text: (reorgCue ? '퇴사는 제 의지가 아니라 조직 개편이었습니다. '
+        : famCue ? '퇴사는 가족 일정이 우선이었습니다. '
+          : healthCue ? '퇴사는 건강 문제였습니다. '
+            : '퇴사는 사람 문제가 아니라 역할 구조 문제였습니다. ') + reason });
+      script.push({
+        label: '증거',
+        text: hasMetric
+          ? '그 상황에서도 ' + metricTxt + '는 유지했습니다. [후임 인수인계 자료]도 정리해 두었습니다.'
+          : '그 상황에서도 [유지한 지표]를 [수치]로 지켰고, [후임 인수인계 자료]를 정리했습니다.'
+      });
+      script.push({ label: '이번 선택', text: '이번에는 제가 통제할 수 있는 범위가 명확한 직무를 보고 있습니다. ' + focus + '에서 그 범위를 먼저 확인하려고 합니다.' });
     } else if (cat.id === 'salary') {
       script.push({ label: '기준', text: '희망 수준은 감이 아니라 세 가지 기준으로 말씀드리겠습니다. 현재 총 보상, 이 직무의 시장 상위 구간, 그리고 제가 첫해에 만들 수 있는 성과입니다.' });
       var figs = salaryFigures();
@@ -3160,8 +3347,8 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
       var returned = /(복귀|재취업|다시 일|현 직장|현재)/.test(raw);
       script.push({
         label: '회복',
-        text: returned
-          ? '복귀 후 ' + metricTxt + '라는 결과를 만들었습니다. 공백 이후에도 같은 속도로 일할 수 있다는 근거는 이 수치입니다.'
+        text: returned && hasMetric
+          ? '복귀 후 ' + metricTxt + '라는 결과를 남겼습니다. 공백 이후에도 같은 속도로 일할 수 있다는 근거는 이 수치입니다.'
           : '복귀 후에는 [첫 90일 목표]를 기준으로 성과를 확인받고 싶습니다. 공백 동안 [준비한 것]을 한 것이 그 근거입니다.'
       });
       script.push({ label: '이번 선택', text: '이번 지원은 공백 이전의 경력과 이 직무의 과제가 바로 이어지기 때문에 결정했습니다.' });
@@ -3177,11 +3364,11 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
 
     var followups = [];
     if (cat.id === 'frequent') {
-      followups.push({ q: '또 짧게 나가면 어떻게 하실 건가요?', a: '“나가는 조건을 미리 말씀드리겠습니다. 맡은 범위와 의사결정 권한이 계속 바뀌는 경우입니다. 그 외에는 최소 3년을 기준으로 하고 있습니다.”' });
+      followups.push({ q: '또 짧게 나가면 어떻게 하실 건가요?', a: '“나가는 조건을 미리 말씀드리겠습니다. 맡은 범위와 의사결정 권한이 계속 바뀌는 경우입니다. 그 외에는 [예: 최소 3년]을 기준으로 하고 있습니다.”' });
       followups.push({ q: '이번 회사는 왜 오래 다니실 수 있나요?', a: '“맡을 문제가 3년 단위로 이어지고, 역할과 의사결정 권한이 문서로 정리되어 있기 때문입니다.”' });
       followups.push({ q: '이직할 때마다 연봉만 올리신 건 아닌가요?', a: '“연봉은 결과였고 기준은 역할이었습니다. 실제로 ' + metricTxt + '처럼 맡은 범위가 넓어질 때 옮겼습니다.”' });
     } else if (cat.id === 'short') {
-      followups.push({ q: '짧은 기간에 무엇을 끝냈나요?', a: '“' + metricTxt + '와 인수인계 문서입니다. 기간이 짧아도 후임자가 이어받을 수 있는 상태로 남겼습니다.”' });
+      followups.push({ q: '짧은 기간에 무엇을 끝냈나요?', a: '“' + (hasMetric ? metricTxt : '[결과 수치]') + '와 [인수인계 자료]입니다. 기간이 짧아도 후임자가 이어받을 수 있는 상태로 남겼습니다.”' });
       followups.push({ q: '다시 짧게 끝나지 않을까요?', a: '“이번에는 맡을 문제의 범위와 기간을 면접에서 먼저 확인하고 있습니다. 그 범위가 1년 미만이면 지원하지 않았을 겁니다.”' });
       followups.push({ q: '왜 그렇게 빨리 나왔나요?', a: '“' + reason + ' 사람 문제가 아니라 역할 구조 문제였고, 그 기준을 지금은 더 먼저 확인합니다.”' });
     } else if (cat.id === 'exit') {
@@ -3234,22 +3421,31 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
       : resolveRole(jd, resume, roleOrSetting).role;
     role = role || GENERIC_ROLE;
     var out = [];
+    /* 적합도 화면에서 이미 물은 질문은 5분 통화에서 같은 문장으로 다시 묻지 않습니다. */
+    var usedQ = {};
+    if (fit && fit.questions) {
+      fit.questions.forEach(function (x) { if (x && x.q) usedQ[x.q] = true; });
+    }
     function push(q, tag) {
-      if (!q) return;
-      if (out.some(function (x) { return x.q === q; })) return;
+      if (!q) return false;
+      if (usedQ[q]) return false;
+      if (out.some(function (x) { return x.q === q; })) return false;
       out.push({ q: q, tag: tag });
+      return true;
     }
     var p = role.pressures || [];
     if (p[0]) push(p[0].q, role.short + ' KPI 압박');
     if (fit && fit.gaps && fit.gaps.length) {
-      push(gapQuestion(fit.gaps[0].key, personaId, 'hard'), 'Gap 검증');
+      push(gapQuestion(fit.gaps[0].key, personaId, 'hard', 1), 'Gap 검증');
     }
     if (fit && fit.strengths && fit.strengths.length) {
       var s0 = fit.strengths[0];
       var citedText = String(s0.evidence || '');
       /* 이력서에 실제로 있는 문장만 인용합니다. 없으면(JD 문장·연차 계산값) 일반형 질문. */
       if (citedText && isResumeQuote(citedText, resume)) {
-        push(evidenceQuestion(truncate(citedText, 80), s0.key, personaId), '성과 검증');
+        if (!push(quickEvidenceQuestion(truncate(citedText, 80), s0.key, personaId), '성과 검증')) {
+          push(strengthQuestion(s0.key, personaId), '성과 검증');
+        }
       } else {
         push(strengthQuestion(s0.key, personaId), '성과 검증');
       }
@@ -3258,19 +3454,25 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
     if (out.length < 3) {
       var claims = claimOptions(resume);
       if (claims.length) push(demoDrillQuestion(1, claims[0].text, '', []), '성과 검증');
-      push(gapQuestion(fit && fit.gaps[0] ? fit.gaps[0].key : '직무 핵심 역량', personaId, 'hard'), '직무 적합성');
+      push(gapQuestion(fit && fit.gaps[0] ? fit.gaps[0].key : '직무 핵심 역량', personaId, 'hard', 2), '직무 적합성');
     }
-    while (out.length < 3) {
-      var extra = persona.id === 'hr'
-        ? '이직을 결심한 계기와, 이 회사가 아니면 안 되는 이유를 구분해서 말씀해 주세요.'
-        : persona.id === 'cfo'
-          ? '이 직무에서 첫해에 만들 자신 있는 금액 성과는 얼마이며, 그 근거는 무엇입니까?'
-          : '가장 최근에 끝낸 프로젝트에서 본인이 직접 결정한 것과 팀이 한 일을 나눠서 말씀해 주세요.';
-      if (out.some(function (x) { return x.q === extra; })) extra = '그 프로젝트에서 가장 크게 틀렸던 가설과, 어떤 데이터로 수정했는지 말씀해 주세요.';
-      push(extra, '기여도 검증');
-    }
-    while (out.length < 2) {
-      push(persona.id === 'cfo' ? '이 직무에서 첫해에 만들 자신 있는 금액 성과는 얼마이며, 그 근거는 무엇입니까?' : '가장 최근에 끝낸 프로젝트에서 본인이 직접 결정한 것과 팀이 한 일을 나눠서 말씀해 주세요.', '기여도 검증');
+    var extras = persona.id === 'hr' ? [
+      '이직을 결심한 계기와, 이 회사가 아니면 안 되는 이유를 구분해서 말씀해 주세요.',
+      '협업 중 갈등이 생겼을 때 어떤 기준으로 정리했는지 사례로 말씀해 주세요.'
+    ] : persona.id === 'cfo' ? [
+      '이 직무에서 첫해에 만들 자신 있는 금액 성과는 얼마이며, 그 근거는 무엇입니까?',
+      '최근 1년간 가장 어려웠던 의사결정과 그 결과를 숫자로 설명해 주세요.'
+    ] : [
+      '가장 최근에 끝낸 프로젝트에서 본인이 직접 결정한 것과 팀이 한 일을 나눠서 말씀해 주세요.',
+      '이 직무에서 가장 먼저 개선할 지표는 무엇이고, 첫 30일 동안 무엇을 확인하시겠습니까?'
+    ];
+    extras.push('본인이 없어도 돌아가는 프로세스를 만든 경험이 있습니까?',
+      '그 프로젝트에서 가장 크게 틀렸던 가설과, 어떤 데이터로 수정했는지 말씀해 주세요.');
+    for (var i = 0; i < extras.length && out.length < 3; i++) push(extras[i], '기여도 검증');
+    for (var j = 0; j < p.length && out.length < 3; j++) push(p[j].q, role.short + ' 단골 질문');
+    /* 모든 후보가 이미 쓰였을 때만 마지막 수단으로 채웁니다(무한 루프 방지). */
+    for (var k = 0; out.length < 3 && k < 8; k++) {
+      out.push({ q: extras[k % extras.length], tag: '기여도 검증' });
     }
     return out.slice(0, count || 3);
   }
@@ -3645,7 +3847,7 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
     var lines = [
       { label: '결론', text: '“먼저 결론부터 말씀드리면, ' + truncate(lead, 72) + '”' },
       { label: '근거 수치', text: metric
-        ? '“기준선은 ' + metric + '이었고, 제가 바꾼 것은 [액션]입니다. 결과는 [결과 수치]로 확인했고, 측정 기준은 [지표 정의]였습니다.”'
+        ? '“기준선은 ' + metric + josaIeot(metric) + '고, 제가 바꾼 것은 [액션]입니다. 결과는 [결과 수치]로 확인했고, 측정 기준은 [지표 정의]였습니다.”'
         : '“기준선은 [이전 수치]였고, 제가 바꾼 것은 [액션]입니다. 결과는 [결과 수치]로 확인했습니다. 수치는 면접 전에 한 번 더 정리해 두겠습니다.”' },
       { label: '기여 경계', text: '“이 중 제가 직접 결정한 것은 [타깃·예산·우선순위]이고, 팀과 외주가 맡은 것은 [실행 범위]입니다.”' },
       { label: '재현·마무리', text: '“같은 방식은 [다른 제품·조직]에도 적용할 수 있고, ' + josa(kpi, '은', '는') + ' 첫 90일에 [목표 수치]로 확인받고 싶습니다.”' }
@@ -3843,7 +4045,7 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
      --------------------------------------------------------- */
   PACE.util = {
     $: $, $$: $$, esc: esc, clean: clean, clamp: clamp, round: round, sum: sum, uniq: uniq,
-    josa: josa, hasJong: hasJong, truncate: truncate, splitLines: splitLines, splitSentences: splitSentences, fmtYears: fmtYears,
+    josa: josa, josaRo: josaRo, josaIeot: josaIeot, josaIrago: josaIrago, hasJong: hasJong, truncate: truncate, splitLines: splitLines, splitSentences: splitSentences, fmtYears: fmtYears,
     metricsOf: metricsOf, tokenList: tokenList, topTerms: topTerms, tidyClaim: tidyClaim, escapeRe: escapeRe,
     isResumeQuote: isResumeQuote, termHits: termHits
   };
@@ -5100,7 +5302,11 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
     var f = state.fit;
     var body = $('#fitBody');
     if (!f) {
-      body.innerHTML = '<div class="empty"><b>아직 분석 결과가 없습니다</b>홈에서 경력기술서와 JD를 입력하고 “적합도 · 예상 질문 분석”을 실행하세요.<div style="margin-top:14px"><button class="btn btn-primary btn-sm" data-go="home">입력하러 가기</button></div></div>';
+      var lastFit = state.sessions.filter(function (s) { return s.type === 'fit' && s.snap; })[0];
+      body.innerHTML = '<div class="empty"><b>아직 분석 결과가 없습니다</b>홈에서 경력기술서와 JD를 입력하고 “적합도 · 예상 질문 분석”을 실행하세요.' +
+        '<div style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">' +
+        (lastFit ? '<button class="btn btn-primary btn-sm" data-session="' + esc(lastFit.id) + '">최근 분석 결과 다시 열기</button>' : '') +
+        '<button class="btn btn-ghost btn-sm" data-go="home">입력하러 가기</button></div></div>';
       bindRenderedActions();
       return;
     }
@@ -5161,6 +5367,16 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
         '<div class="note" style="margin-top:8px"><b>보완 전략</b> — ' + esc(g.strategy) + '</div>' +
         '</div>';
     });
+    /* 우대사항은 필수 요건이 아니므로 커버리지·Gap 계산에서 뺐고, 화면에서도 따로 보여 줍니다. */
+    if (f.preferred && f.preferred.length) {
+      html += '<div class="divider"></div><div class="card-head"><h3>우대사항 — 감점 제외</h3><span class="spacer"></span><span class="badge badge-neutral">' + f.preferred.length + '</span></div>' +
+        '<p class="small muted" style="margin-bottom:6px">우대사항은 면접에서 “있으면 좋은” 항목입니다. 커버리지와 Gap 계산에서 제외했습니다.</p>';
+      f.preferred.forEach(function (p) {
+        html += '<div class="item"><div class="item-head"><span class="t">' + esc(p.text) + '</span><span class="badge ' + (p.matched ? 'badge-ok' : 'badge-neutral') + '"><span class="dot"></span>' + (p.matched ? '우대 충족' : '우대 · 참고') + '</span></div>' +
+          (p.hits && p.hits.length ? '<div class="tag-row">' + p.hits.slice(0, 4).map(function (t) { return '<span class="tag on">' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
+          '</div>';
+      });
+    }
     html += '</div>';
 
     // questions + rebuttals
@@ -5206,6 +5422,11 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
     lines.push('');
     lines.push('■ Gap');
     f.gaps.forEach(function (g) { lines.push('- ' + g.req + ' → ' + g.strategy); });
+    if (f.preferred && f.preferred.length) {
+      lines.push('');
+      lines.push('■ 우대사항 (감점 제외)');
+      f.preferred.forEach(function (p) { lines.push('- ' + p.text + (p.matched ? ' (우대 충족)' : '')); });
+    }
     lines.push('');
     lines.push('■ 예상 질문');
     f.questions.forEach(function (q, i) { lines.push((i + 1) + '. ' + q.q); });
