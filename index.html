@@ -4895,6 +4895,8 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
       state.jd = '';
       fieldErrorClear('#resumeText');
       fieldErrorClear('#jdText');
+      showLimitHint('resume', 0);
+      showLimitHint('jd', 0);
       updateCounts();
       PACE.store.save();
       renderRoleCard();
@@ -5291,6 +5293,9 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
     if (!p) return;
     state.resume = p.resume;
     state.jd = p.jd;
+    /* 샘플을 불러오면 앞서 남은 한도 안내도 지웁니다. */
+    showLimitHint('resume', 0);
+    showLimitHint('jd', 0);
     updateCounts();
     renderPersonas();
     renderRoleCard();
