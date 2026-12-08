@@ -1994,7 +1994,9 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
      · %는 '퍼센트'로
      · 괄호로 끝나면 안쪽 글자(한글이면 그 글자, 영문이면 앞의 한글)로 — "수율 (Yield)은"
      · 말줄임표·따옴표 같은 꼬리표는 떼고 판정 (…”, …) */
-  var JONG_LATIN = { f: 1, l: 1, m: 1, n: 1, r: 1, s: 1, x: 1 };
+  /* 알파벳 이름의 마지막 소리에 받침이 있는 글자만 true.
+     L=엘, M=엠, N=엔, R=알 / S=에스, X=엑스, F=에프는 받침이 없습니다. */
+  var JONG_LATIN = { l: 1, m: 1, n: 1, r: 1 };
   var DIGIT_READ = '영일이삼사오육칠팔구';
   function josaStem(w) {
     var s = String(w == null ? '' : w).trim();
