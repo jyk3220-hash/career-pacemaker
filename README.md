@@ -48,6 +48,10 @@ PDF 경력기술서는 `pdf.js`(CDN)로 브라우저에서 텍스트를 추출�
 - 입력·세션 기록은 브라우저 저장소에만 남습니다. API 키를 사용할 때만 해당 사업자로 면접 텍스트가 전송됩니다.
 - 무료 체험(분석 3회)은 UI 안내용이며, 내장 엔진은 횟수와 무관하게 계속 사용할 수 있습니다.
 
+## 테스트
+
+기존 회귀 스위트(24종)와 이식 기능 검증 `test_fledgling.py`(무키 데모 모드, 한국어/영어 필러워드·속도 계산, 4축 루브릭, 리라이트 가이드·AI 숫자 가드, 12주 히트맵·구버전 세션 호환, 360/390/412/1280 뷰포트)를 Playwright로 돌립니다. 테스트 스크립트는 저장소 밖 작업 공간(`work/pace/`)에 있습니다.
+
 ## Credits
 
 답변 리뷰(4축 루브릭 · 전달력 분석 · 리라이트 가이드)와 12주 연습 히트맵은 MIT 라이선스 오픈소스 **fledgling**(<https://github.com/yuvrajtiwary-bitmesraece/fledgling>, Copyright (c) 2026 Yuvraj Tiwary)의 `utils/speech.js` · `utils/report.js` · `utils/prompts.js` · `utils/progress.js` · `app/dashboard/_components/ActivityHeatmap.jsx` 아이디어와 로직을 참고해 PACE의 단일 HTML·무서버 구조에 맞게 이식했습니다. 앱 설정 모달 하단에도 같은 출처를 한 줄로 적어 두었습니다.
