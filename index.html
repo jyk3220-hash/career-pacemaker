@@ -1050,6 +1050,94 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
   .answer-zone textarea{min-height:132px}
 }
 
+/* =========================================================
+   Fledgling port (MIT · https://github.com/yuvrajtiwary-bitmesraece/fledgling)
+   Answer review — delivery analytics, 4-axis rubric, rewrite guide, 12-week heatmap
+   ========================================================= */
+.rv-mini{margin-top:12px;padding-top:10px;border-top:1px solid var(--line-soft)}
+.rv-chips{display:flex;flex-wrap:wrap;gap:5px}
+.rv-chip{display:inline-flex;align-items:baseline;gap:5px;padding:3px 8px;border:1px solid var(--line);border-radius:7px;background:rgba(255,255,255,.025);font-size:10.5px;color:var(--muted);line-height:1.4}
+.rv-chip b{font-family:var(--mono);font-size:12px;color:var(--text);font-weight:700}
+.rv-chip.is-good b{color:#7FE3B8}
+.rv-chip.is-mid b{color:#B9CDFF}
+.rv-chip.is-low b{color:#EDC581}
+.rv-chip.is-bad b{color:#F5A3A7}
+.del-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.del-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border:1px solid var(--line-soft);border-radius:6px;font-size:10.5px;color:var(--faint);line-height:1.5;background:rgba(255,255,255,.015)}
+.del-chip.is-warn{color:#EDC581;border-color:rgba(228,180,94,.22)}
+.rv-details{margin-top:10px;border-top:1px dashed var(--line-soft);padding-top:2px}
+.rv-details>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:44px;font-size:11.5px;color:var(--muted);font-weight:600}
+.rv-details>summary::-webkit-details-marker{display:none}
+.rv-details>summary::before{content:"+";display:inline-grid;place-items:center;width:16px;height:16px;border:1px solid var(--line);border-radius:5px;font-size:11px;color:var(--faint);line-height:1;flex:0 0 16px}
+.rv-details[open]>summary::before{content:"–"}
+.rv-details>summary:hover{color:var(--text)}
+.rv-notes{margin-top:4px}
+.rv-notes li{font-size:11px;color:var(--faint);line-height:1.6;padding-left:9px;position:relative}
+.rv-notes li::before{content:"";position:absolute;left:0;top:7px;width:3px;height:3px;border-radius:50%;background:var(--line)}
+.rv-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.rv-cols.single{grid-template-columns:1fr}
+@media(max-width:520px){.rv-cols{grid-template-columns:1fr;gap:10px}}
+.rv-h{font-size:11px;font-weight:700;margin-bottom:5px;letter-spacing:.01em}
+.rv-h.good{color:#7FE3B8}
+.rv-h.warn{color:#EDC581}
+.rv-list{display:flex;flex-direction:column;gap:4px}
+.rv-list li{font-size:11.5px;color:var(--text-2);line-height:1.6;padding-left:10px;position:relative;word-break:break-word}
+.rv-list li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.45}
+.rv-list.good li::before{background:var(--ok);opacity:.8}
+.rv-list.warn li::before{background:var(--warn);opacity:.85}
+.rubric-card .rub-row{display:grid;grid-template-columns:52px 1fr 44px;gap:10px;align-items:center;margin-top:9px}
+.rub-label{font-size:11.5px;color:var(--muted);font-weight:600}
+.rub-track{height:5px;border-radius:3px;background:#182330;overflow:hidden}
+.rub-fill{height:100%;border-radius:3px;background:var(--accent);transition:width .5s}
+.rub-fill.g4{background:var(--ok)}
+.rub-fill.g3{background:var(--accent)}
+.rub-fill.g2{background:var(--warn)}
+.rub-fill.g1{background:var(--danger)}
+.rub-score{font-family:var(--mono);font-size:11px;text-align:right;color:var(--text-2)}
+.rubric-list{margin-top:2px}
+.rw-note{font-size:11px;color:var(--faint);line-height:1.65;margin-top:2px}
+.rw-open{margin-top:10px;padding:10px 12px;border:1px solid var(--accent-line);border-radius:10px;background:var(--accent-soft);font-size:12.5px;color:#DCE7FF;line-height:1.65;word-break:break-word}
+.rw-open .lbl{display:block;font-size:10px;letter-spacing:.06em;color:#9DB8F0;font-weight:700;margin-bottom:3px}
+.rw-outline{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.rw-outline li{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:baseline;padding:7px 10px;border:1px solid var(--line-soft);border-radius:9px;background:rgba(255,255,255,.015)}
+.rw-outline li b{font-size:11px;color:var(--text-2);font-weight:700}
+.rw-outline li span{font-size:12px;color:var(--text);line-height:1.6;word-break:break-word}
+.rw-outline li.is-ph{border-style:dashed}
+.rw-outline li.is-ph span{color:var(--faint)}
+@media(max-width:420px){.rw-outline li{grid-template-columns:1fr;gap:2px}}
+.rw-sub{margin-top:12px;font-size:11px;font-weight:700;color:var(--text-2)}
+.rw-ai{white-space:pre-wrap;font-size:12.5px;line-height:1.7;color:var(--text);padding:12px;border:1px solid var(--accent-line);border-radius:10px;background:rgba(91,140,255,.06);margin-top:8px;word-break:break-word}
+.rw-weak{margin-top:6px;display:flex;flex-direction:column;gap:3px}
+.rw-weak li{font-size:11px;color:var(--faint);line-height:1.6}
+.rw-weak li b{color:#EDC581;font-weight:650}
+.heat-card{padding:16px 16px 14px}
+.heat-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-top:2px}
+.heat-stat{display:flex;align-items:baseline;gap:6px}
+.heat-stat .k{font-size:10px;letter-spacing:.06em;color:var(--faint);font-weight:650}
+.heat-stat .v{font-size:15px;font-weight:750;color:var(--text);font-family:var(--mono)}
+.heat-stat .v small{font-size:10.5px;font-weight:600;color:var(--faint);font-family:var(--font)}
+.heat-fig{margin-top:12px}
+.heat-grid-wrap{display:flex;gap:6px;align-items:flex-start}
+.heat-days{display:grid;grid-template-rows:repeat(7,10px);gap:3px;font-size:9px;line-height:10px;color:var(--faint);padding-top:1px;width:12px;flex:0 0 12px}
+.heat-grid{display:grid;grid-template-rows:repeat(7,10px);grid-auto-flow:column;grid-auto-columns:10px;gap:3px}
+.heat-cell{display:block;width:10px;height:10px;border-radius:2.5px;background:#17222F}
+.heat-cell.is-future{background:transparent}
+.heat-cell.l1{background:rgba(91,140,255,.28)}
+.heat-cell.l2{background:rgba(91,140,255,.48)}
+.heat-cell.l3{background:rgba(91,140,255,.7)}
+.heat-cell.l4{background:#7DA2FF}
+.heat-cell.is-today{outline:1px solid rgba(220,231,255,.5);outline-offset:1px}
+.heat-foot{display:flex;align-items:center;justify-content:space-between;gap:8px 10px;margin-top:10px;flex-wrap:wrap}
+.heat-range{font-size:10.5px;color:var(--faint)}
+.heat-legend{display:flex;align-items:center;gap:3px;font-size:10px;color:var(--faint)}
+@media(max-width:400px){
+  .heat-card{padding:14px 13px 12px}
+  .heat-grid{grid-template-rows:repeat(7,9px);grid-auto-columns:9px;gap:2.5px}
+  .heat-days{grid-template-rows:repeat(7,9px);gap:2.5px;line-height:9px}
+  .heat-cell{width:9px;height:9px}
+  .rubric-card .rub-row{grid-template-columns:48px 1fr 40px;gap:8px}
+}
+
 </style>
 </head>
 
@@ -1295,6 +1383,9 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
             <svg class="f-arrow" style="width:15px;height:15px"><use href="#i-arrow"/></svg>
           </button>
         </div>
+
+        <div class="section-title">연습 기록 · 최근 12주</div>
+        <div id="practicePanel"></div>
 
         <div class="section-title">최근 세션</div>
         <div id="sessionList"></div>
@@ -1567,6 +1658,8 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
         <p>경력기술서 · 공고 · 세션 · 치트시트 카드 · 저장된 API 키가 삭제됩니다. 되돌릴 수 없습니다.</p>
         <button class="btn btn-sm btn-danger-ghost" id="resetData">데이터 초기화…</button>
       </div>
+
+      <p class="tiny faint" id="fledglingCredit" style="margin-top:14px;line-height:1.65">답변 리뷰(4축 루브릭 · 전달력 분석 · 리라이트)와 12주 연습 히트맵은 MIT 라이선스 오픈소스 <b style="font-weight:600;color:var(--muted)">fledgling</b>(yuvrajtiwary-bitmesraece/fledgling · © 2026 Yuvraj Tiwary)을 참고해 이식했습니다.</p>
     </div>
     <div class="modal-foot">
       <button class="btn btn-ghost" id="testKey">연결 테스트</button>
@@ -3186,6 +3279,7 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
       { label: '임팩트 · 재현', text: pick(2) },
       { label: '보완할 것', text: '기준선 [도입 전 수치] · 측정 기간 [개월] · 반증 데이터 [지표] · 재현 방식 [문서/템플릿]' }
     ];
+    var dr = drillSummary(claim, answers, evals);
     return {
       total: total,
       label: label,
@@ -3193,7 +3287,15 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
       scores: avg,
       summary: '가장 약한 축은 ' + names[weakest] + '입니다. 답변을 더 길게 만드는 것이 아니라, 그 축의 근거를 한 문장으로 고정해야 합니다.',
       rebuttals: rebuttals.slice(0, 3),
-      script: script
+      script: script,
+      rubric: dr.rubric,
+      rubricNotes: dr.rubricNotes,
+      rubricSource: 'demo',
+      strengths: dr.strengths,
+      improvements: dr.improvements,
+      guide: dr.guide,
+      improvedAnswer: null,
+      improvedRejected: []
     };
   }
 
@@ -3832,23 +3934,55 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
     return { q: out.question, intent: out.intent || '' };
   }
 
-  async function aiDrillReport(claim, answers, evals, personaId, role) {
+  async function aiDrillReport(claim, answers, evals, personaId, role, ctx) {
     var system = personaPrompt(personaId, 'hard', role);
     var avg = evals.length ? round(evals.reduce(function (a, e) { return a + e.total; }, 0) / evals.length) : 0;
+    var jd = ctx && ctx.jd ? safeSlice(ctx.jd, 1200) : '';
     var user = '아래 3단 답변을 평가해 최종 리포트를 만드세요.\n[성과] ' + safeSlice(claim, 500) +
+      (jd ? '\n[채용공고(JD) 일부] ' + jd : '') +
       '\n[답변]\n' + answers.map(function (a, i) { return (i + 1) + '차: ' + safeSlice(a, 1500); }).join('\n') +
       '\n[내부 점수 참고] 평균 ' + avg + '점, 축별 ' + JSON.stringify(evals.map(function (e) { return e.scores; })) +
-      '\nJSON: {"verdict":"한 문장","summary":"2문장","rebuttals":[{"point":"","why":"","counter":""}],"script":[{"label":"성과","text":""},{"label":"기여 범위","text":""},{"label":"검증 과정","text":""},{"label":"임팩트·재현","text":""}]}\n' +
-      '스크립트는 지원자 답변을 다듬은 실제 말할 문장으로. 없는 수치는 [대괄호] 처리. rebuttals 3개.';
+      '\nJSON: {"verdict":"한 문장","summary":"2문장","rebuttals":[{"point":"","why":"","counter":""}],' +
+      '"script":[{"label":"성과","text":""},{"label":"기여 범위","text":""},{"label":"검증 과정","text":""},{"label":"임팩트·재현","text":""}],' +
+      '"rubric":{"relevance":1,"depth":1,"structure":1,"communication":1},' +
+      '"rubricNotes":{"relevance":"점수 근거 한 문장","depth":"","structure":"","communication":""},' +
+      '"strengths":["잘한 점 1-3개"],"improvements":["보완할 점 1-3개"],' +
+      '"improvedAnswer":"지원자 답변 3개를 하나로 합쳐 더 설득력 있게 다듬은 버전. 1인칭, 150단어 이내. 원문의 사실·수치만 쓰고 없는 수치는 [대괄호]로 표시. 없는 숫자·성과를 지어내지 말 것."}\n' +
+      '스크립트는 지원자 답변을 다듬은 실제 말할 문장으로. 없는 수치는 [대괄호] 처리. rebuttals 3개. rubric은 1(낮음)~5(높음) 정수(relevance·depth·structure·communication).';
     var out = parseJSON(await callLLM(system, user));
     var demo = demoDrillReport(claim, answers, evals);
+    var rubric = normalizeCriteria(out.rubric);
+    var rn = out.rubricNotes && typeof out.rubricNotes === 'object' ? out.rubricNotes : null;
+    var aiNotes = null;
+    if (rn || rubric) {
+      aiNotes = {};
+      CRITERIA.forEach(function (c) {
+        var txt = rn && typeof rn[c.key] === 'string' && rn[c.key].trim() ? rn[c.key].trim().slice(0, 140) : '';
+        aiNotes[c.key] = txt || (demo.rubricNotes ? demo.rubricNotes[c.key] : '');
+      });
+    }
+    var aiStrengths = cleanList(out.strengths, 3);
+    var aiImprovements = cleanList(out.improvements, 3);
+    var improved = '', rejected = [];
+    if (typeof out.improvedAnswer === 'string' && out.improvedAnswer.trim()) {
+      var chk = safeImproved(out.improvedAnswer, [claim, jd].concat(answers || []));
+      if (chk && chk.text) improved = chk.text; else if (chk && chk.rejected) rejected = chk.rejected;
+    }
     return {
       total: avg,
       label: out.verdict || demo.label,
       weakest: demo.weakest,
       summary: out.summary || demo.summary,
       rebuttals: out.rebuttals || demo.rebuttals,
-      script: out.script || demo.script
+      script: out.script || demo.script,
+      rubric: rubric || demo.rubric,
+      rubricNotes: aiNotes || demo.rubricNotes,
+      rubricSource: rubric ? 'llm' : 'demo',
+      strengths: aiStrengths.length ? aiStrengths : demo.strengths,
+      improvements: aiImprovements.length ? aiImprovements : demo.improvements,
+      guide: demo.guide,
+      improvedAnswer: improved || null,
+      improvedRejected: rejected
     };
   }
 
@@ -3957,7 +4091,13 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
 
     var transcript = questions.map(function (q, i) {
       var a = answers[i];
-      return { i: i, question: q.q, tag: q.tag || '', answer: a ? a.text : '', score: a ? a.score : null };
+      var item = { i: i, question: q.q, tag: q.tag || '', answer: a ? a.text : '', score: a ? a.score : null };
+      if (a) {
+        var del = a.delivery || analyzeDelivery(a.text, { mode: a.mode === 'voice' ? 'voice' : 'text', durationSec: a.durationSec });
+        item.delivery = del;
+        item.review = a.review || demoReview({ text: a.text, question: q.q, stage: 1, delivery: del });
+      }
+      return item;
     });
 
     return {
@@ -4082,6 +4222,684 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
   }
 
   /* ---------------------------------------------------------
+     Answer review — delivery analytics, 4-axis rubric, rewrite guide, 12-week activity
+     Adapted from fledgling — https://github.com/yuvrajtiwary-bitmesraece/fledgling
+       · utils/speech.js    — filler words, pace, duration
+       · utils/report.js    — Relevance / Depth / Structure / Communication (1–5)
+       · utils/prompts.js   — review schema (rubric, strengths, improvements, improved answer)
+       · utils/progress.js, app/dashboard/_components/ActivityHeatmap.jsx — 12-week grid
+     MIT License · Copyright (c) 2026 Yuvraj Tiwary
+     https://github.com/yuvrajtiwary-bitmesraece/fledgling/blob/main/LICENSE
+     Everything here runs in the browser: no extra server, API or cost.
+     --------------------------------------------------------- */
+  var CRITERIA = [
+    { key: 'relevance', label: '관련성', en: 'Relevance', desc: '질문에 직접 답했는지' },
+    { key: 'depth', label: '깊이', en: 'Depth', desc: '구체 사례·수치·트레이드오프의 깊이' },
+    { key: 'structure', label: '구조', en: 'Structure', desc: '상황 → 행동 → 결과의 논리적 흐름' },
+    { key: 'communication', label: '소통', en: 'Communication', desc: '명료하고 간결한 전달' }
+  ];
+
+  function cleanList(list, max) {
+    return Array.isArray(list)
+      ? list.filter(function (x) { return typeof x === 'string' && x.trim(); }).map(function (x) { return x.trim().slice(0, 220); }).slice(0, max)
+      : [];
+  }
+
+  /* ----- delivery analytics ----- */
+  function detectLang(text) {
+    var t = String(text == null ? '' : text);
+    var ko = (t.match(/[가-힣]/g) || []).length;
+    var en = (t.match(/[A-Za-z]/g) || []).length;
+    if (ko === 0 && en === 0) return 'ko';
+    return ko * 2 >= en ? 'ko' : 'en';
+  }
+
+  /* English fillers follow fledgling's conservative list: ambiguous words such as
+     "like" or "so" are not counted by word match alone. "like" is counted only with a
+     hesitation cue (start of clause, commas around it, or quotative "was like"). */
+  var EN_FILLERS = ['you know', 'i mean', 'sort of', 'kind of', 'basically', 'literally', 'actually', 'um', 'uh', 'uhm', 'erm', 'hmm'];
+  var EN_FILLER_RE = new RegExp('\\b(' + EN_FILLERS.slice().sort(function (a, b) { return b.length - a.length; })
+    .map(function (p) { return p.replace(/ /g, '\\s+'); }).join('|') + ')\\b', 'gi');
+  var EN_LIKE_RE = /\blike\b/gi;
+
+  /* Korean fillers: clear interjections are counted as standalone tokens; ambiguous
+     words (그·그러니까·뭐·저기·좀·약간·막) need a hesitation cue so that "그 프로젝트",
+     "그러니까 결론은" 같은 정상적인 표현은 세지 않습니다. */
+  var KO_STRONG_FILLERS = { '음': 1, '어': 1, '아': 1, '뭐랄까': 1, '있잖아요': 1, '있잖아': 1 };
+  var KO_SOFT_FILLERS = { '좀': 1, '약간': 1, '막': 1 };
+  var KO_CONTEXT_FILLERS = { '그': 1, '그러니까': 1, '뭐': 1, '저기': 1 };
+
+  function koTokens(text) {
+    var out = [], re = /[가-힣]+/g, m, s = String(text == null ? '' : text);
+    while ((m = re.exec(s))) {
+      var end = m.index + m[0].length;
+      var before = s.slice(0, m.index).replace(/\s+$/, '');
+      out.push({
+        w: m[0],
+        punctAfter: /^[\s]*[,，.。…!?~·]/.test(s.slice(end)),
+        atClauseStart: !before || /[.?!,。\n…]$/.test(before)
+      });
+    }
+    return out;
+  }
+  function isKoFillerWord(w) { return !!(KO_STRONG_FILLERS[w] || KO_SOFT_FILLERS[w] || KO_CONTEXT_FILLERS[w]); }
+  function isKoFillerToken(tok, idx, toks) {
+    var w = tok.w;
+    if (KO_STRONG_FILLERS[w] || KO_SOFT_FILLERS[w]) return true;
+    if (KO_CONTEXT_FILLERS[w]) {
+      var next = toks[idx + 1], prev = toks[idx - 1];
+      if (tok.punctAfter) return true;
+      if (next && isKoFillerWord(next.w)) return true;
+      if (w === '그') return !!(prev && prev.w === '그');
+      if (w === '저기') return tok.atClauseStart;
+      /* 그러니까·뭐: 쉼표/말줄임표나 이웃한 필러가 있을 때만 셉니다. “그러니까 결론은 …” 같은 논리 연결어는 세지 않습니다. */
+      return !!(prev && isKoFillerWord(prev.w));
+    }
+    return false;
+  }
+
+  function findFillers(text) {
+    var s = String(text == null ? '' : text);
+    if (!s.trim()) return [];
+    var lang = detectLang(s);
+    var counts = {};
+    function bump(w) { counts[w] = (counts[w] || 0) + 1; }
+    if (lang === 'en') {
+      var m;
+      EN_FILLER_RE.lastIndex = 0;
+      while ((m = EN_FILLER_RE.exec(s))) bump(m[1].toLowerCase().replace(/\s+/g, ' '));
+      EN_LIKE_RE.lastIndex = 0;
+      while ((m = EN_LIKE_RE.exec(s))) {
+        var before = s.slice(0, m.index), after = s.slice(m.index + m[0].length);
+        var beforeWord = (before.match(/([A-Za-z']+)\s*$/) || [])[1] || '';
+        var afterTrim = after.replace(/^\s+/, '');
+        var followedPunct = /^[,，.…!?]/.test(afterTrim);
+        var precededComma = /,\s*$/.test(before);
+        var atStart = !/\S/.test(before);
+        var quotative = /^(was|were|is|are|goes|went|like)$/i.test(beforeWord);
+        if (followedPunct || precededComma || (atStart && /^,/.test(afterTrim)) || quotative) bump('like');
+      }
+    } else {
+      var toks = koTokens(s);
+      toks.forEach(function (tok, idx) { if (isKoFillerToken(tok, idx, toks)) bump(tok.w); });
+    }
+    return Object.keys(counts).map(function (w) { return { word: w, count: counts[w] }; })
+      .sort(function (a, b) { return b.count - a.count || b.word.length - a.word.length; });
+  }
+
+  /* Comfortable interview pace. English WPM range follows fledgling (100–170).
+     Korean is counted in non-space characters per minute (230–380 ≈ 3.8–6.3 syllables/s). */
+  var PACE_RANGE = { ko: { slow: 230, fast: 380 }, en: { slow: 100, fast: 170 } };
+  var ESTIMATE_PER_MIN = { ko: 312, en: 132 }; /* used only to estimate text answers */
+
+  function deliveryCounts(text, lang) {
+    var t = String(text == null ? '' : text).trim();
+    if (lang === 'en') {
+      var words = t.split(/\s+/).filter(function (w) { return /[A-Za-z0-9]/.test(w); }).length;
+      return { wordCount: words, charCount: t.replace(/\s/g, '').length };
+    }
+    var eojeol = t.split(/\s+/).filter(Boolean).length;
+    return { wordCount: eojeol, charCount: t.replace(/\s/g, '').length };
+  }
+
+  function formatClock(sec) {
+    var total = Math.max(0, Math.round(Number(sec) || 0));
+    return Math.floor(total / 60) + ':' + String(total % 60).padStart(2, '0');
+  }
+
+  function paceLabel(lang, value) {
+    if (!isFinite(value)) return null;
+    var r = PACE_RANGE[lang] || PACE_RANGE.ko;
+    if (value < r.slow) return 'slow';
+    if (value > r.fast) return 'fast';
+    return 'good';
+  }
+
+  /* opts: { mode: 'voice' | 'text', durationSec }.
+     Voice answers use the measured speaking time (pace needs >= 10 s, as in fledgling).
+     Text answers have no microphone timing, so only the expected speaking time is estimated
+     from length and clearly flagged (estimatedDuration: true); pace is not reported. */
+  function analyzeDelivery(text, opts) {
+    opts = opts || {};
+    var t = clean(text == null ? '' : text).trim();
+    var lang = opts.lang || detectLang(t);
+    var cnt = deliveryCounts(t, lang);
+    var fillers = findFillers(t);
+    var fillerCount = fillers.reduce(function (s, f) { return s + f.count; }, 0);
+    var mode = opts.mode === 'voice' ? 'voice' : 'text';
+    var measured = typeof opts.durationSec === 'number' && isFinite(opts.durationSec) && opts.durationSec > 0;
+    var durationSec = 0, estimated = false;
+    if (mode === 'voice' && measured) {
+      durationSec = Math.min(Math.max(Math.round(opts.durationSec), 0), 1800);
+    } else {
+      var perMin = ESTIMATE_PER_MIN[lang] || ESTIMATE_PER_MIN.ko;
+      var units = lang === 'en' ? cnt.wordCount : cnt.charCount;
+      durationSec = units > 0 ? Math.max(1, Math.round((units / perMin) * 60)) : 0;
+      estimated = units > 0 && mode === 'text';
+    }
+    var rate = null, eojeolRate = null, pace = null;
+    if (mode === 'voice' && !estimated && durationSec >= 10) {
+      if (lang === 'en') {
+        rate = Math.round((cnt.wordCount / durationSec) * 60);
+      } else {
+        rate = Math.round((cnt.charCount / durationSec) * 60);
+        eojeolRate = Math.round((cnt.wordCount / durationSec) * 60);
+      }
+      pace = paceLabel(lang, rate);
+    }
+    return {
+      mode: mode, lang: lang, estimatedDuration: estimated, durationSec: durationSec,
+      charCount: cnt.charCount, wordCount: cnt.wordCount,
+      rate: rate, eojeolRate: eojeolRate, pace: pace,
+      fillerCount: fillerCount, fillers: fillers
+    };
+  }
+
+  function deliverySummary(m) {
+    if (!m) return '';
+    var parts = [];
+    if (m.durationSec > 0) parts.push((m.estimatedDuration ? '예상 발화 ' : '말한 시간 ') + formatClock(m.durationSec));
+    parts.push(m.lang === 'en' ? (m.wordCount + '단어') : (m.charCount + '자 · ' + m.wordCount + '어절'));
+    if (m.rate != null) {
+      var lbl = m.pace === 'fast' ? '빠름' : m.pace === 'slow' ? '느림' : '적정';
+      parts.push(m.lang === 'en' ? (m.rate + ' WPM · ' + lbl) : (m.rate + '자/분 · ' + m.eojeolRate + '어절/분 · ' + lbl));
+    }
+    parts.push(m.fillerCount ? ('필러 ' + m.fillerCount + '개') : '필러 없음');
+    return parts.join(' · ');
+  }
+
+  /* ----- 4-axis rubric (demo, rule-based and explainable) ----- */
+  function clampScore5(x) {
+    x = Number(x);
+    return isFinite(x) ? Math.max(1, Math.min(5, Math.round(x))) : null;
+  }
+
+  function normalizeCriteria(c) {
+    if (!c || typeof c !== 'object') return null;
+    var out = {}, any = false;
+    CRITERIA.forEach(function (cr) {
+      var v = clampScore5(c[cr.key]);
+      out[cr.key] = v;
+      if (v != null) any = true;
+    });
+    return any ? out : null;
+  }
+
+  function averageCriteria(list) {
+    var out = {}, any = false;
+    CRITERIA.forEach(function (cr) {
+      var vals = (list || []).map(function (x) { return x ? Number(x[cr.key]) : NaN; }).filter(function (v) { return isFinite(v) && v > 0; });
+      out[cr.key] = vals.length ? Math.round((sum(vals) / vals.length) * 10) / 10 : null;
+      if (vals.length) any = true;
+    });
+    return any ? out : null;
+  }
+
+  function overallCriteria(criteria) {
+    if (!criteria) return null;
+    var vals = CRITERIA.map(function (c) { return Number(criteria[c.key]); }).filter(function (v) { return isFinite(v); });
+    return vals.length ? Math.round((sum(vals) / vals.length) * 10) / 10 : null;
+  }
+
+  function stemKo(w) {
+    var s = String(w || '');
+    if (!/[가-힣]/.test(s)) return s.toLowerCase();
+    return s.replace(/(에서|으로|라고|부터|까지|에게|한테|처럼|보다|의|를|을|은|는|이|가|에|로|와|과|도|만|란)$/, '');
+  }
+  function questionTerms(question) {
+    var list = tokenList(String(question || ''));
+    var out = [], seen = {};
+    list.forEach(function (w) {
+      var k = stemKo(w).toLowerCase();
+      if (k.length < 2 || seen[k]) return;
+      seen[k] = 1; out.push(k);
+    });
+    return out.slice(0, 24);
+  }
+  function termInAnswer(term, answerLower) {
+    if (answerLower.indexOf(term) !== -1) return true;
+    if (/[가-힣]/.test(term) && term.length >= 3) {
+      var head = term.slice(0, 2);
+      if (answerLower.indexOf(head) !== -1) return true;
+    }
+    return false;
+  }
+
+  var RE_CONNECTOR = /(그래서|따라서|때문|그러나|하지만|예를 들어|먼저|다음으로|마지막으로|결국|덕분|반면|첫째|둘째|우선|이후|그 결과)/;
+  var RE_SIT = /(당시|상황|초기|이전|기존|도입\s*전|처음|문제|과제|배경|목표)/;
+  var RE_ACT = /(제가|내가|직접|주도|설계|기획|실행|도입|개선했|바꿨|만들|제안|정리했|담당했)/;
+  var RE_RESULT = /(결과|늘었|늘렸|줄었|줄였|개선|절감|단축|달성|향상|확보|증가|감소|%)/;
+  var RE_HEDGE = /(약간|좀|그냥|아마|잘 모르겠|별로|되게|엄청|너무|진짜|사실)/g;
+  var RE_CONFIDENT = /(했습니다|합니다|달성|개선했|줄였|늘렸|결정했|설계했|주도)/;
+
+  function demoReview(input) {
+    input = input || {};
+    var text = clean(input.text || '').replace(/\s+/g, ' ').trim();
+    var question = String(input.question || '');
+    var stage = input.stage || 1;
+    var ev = input.evalResult || evalAnswer(text, stage);
+    var delivery = input.delivery || analyzeDelivery(text, { mode: 'text' });
+    var lang = delivery.lang || detectLang(text);
+    var ms = ev.metrics || [];
+    var nums = ms.length;
+    var len = text.length;
+    var sents = splitSentences(text);
+    var flags = ev.flags || {};
+    var lower = text.toLowerCase();
+
+    var qTerms = questionTerms(question);
+    var qHits = 0;
+    qTerms.forEach(function (t) { if (termInAnswer(t, lower)) qHits++; });
+    var qRatio = qTerms.length ? qHits / qTerms.length : 0;
+    var concrete = nums > 0 || !!flags.ownership || !!flags.impact || !!flags.hypothesis || !!flags.repro;
+
+    /* Relevance — does it answer the question that was asked? */
+    var rel = 2.4;
+    if (len >= 30) rel += 0.4;
+    if (len >= 80) rel += 0.4;
+    if (len >= 160) rel += 0.3;
+    if (qTerms.length) {
+      if (qHits >= 3 || qRatio >= 0.25) rel += 0.9;
+      else if (qHits >= 1) rel += 0.4;
+      else rel -= 0.3;
+    } else rel += 0.4;
+    if (concrete) rel += 0.5;
+    if (len < 25) rel -= 0.9;
+
+    /* Depth — accuracy, specifics and substance */
+    var base = (ev.scores.numbers * 0.34 + ev.scores.impact * 0.33 + ev.scores.logic * 0.33) / 100;
+    var depth = 1 + 4 * base;
+    if (nums >= 2) depth += 0.25;
+    if (flags.baseline) depth += 0.3; else if (nums > 0) depth -= 0.2;
+    if (flags.hypothesis) depth += 0.3;
+    if (flags.repro) depth += 0.2;
+    if (len < 40) depth = Math.min(depth, 2);
+    else if (len < 80) depth = Math.min(depth, 3);
+
+    /* Structure — logical order, STAR for behavioral answers */
+    var connector = RE_CONNECTOR.test(text);
+    var starCats = (RE_SIT.test(text) ? 1 : 0) + (RE_ACT.test(text) ? 1 : 0) + (RE_RESULT.test(text) ? 1 : 0);
+    var st = 2.2;
+    if (sents.length >= 2) st += 0.4;
+    if (sents.length >= 3) st += 0.4;
+    if (sents.length >= 5) st += 0.2;
+    if (sents.length >= 9) st -= 0.3;
+    if (connector) st += 0.6;
+    if (starCats >= 2) st += 0.7; else if (starCats === 1) st += 0.2;
+    var first = sents[0] || '';
+    if (/(결론|먼저|핵심은|요약하면)/.test(first) || perfMetricsOf(first).length || /(늘렸|줄였|달성|개선|절감|단축)/.test(first)) st += 0.4;
+    if (sents.length <= 1 && len > 100) st -= 0.4;
+    if (len < 30) st -= 0.6;
+
+    /* Communication — clear, concise, confident wording (+ delivery when spoken) */
+    var fillerCount = delivery.fillerCount || 0;
+    var fillerRate = delivery.wordCount ? (fillerCount / delivery.wordCount) * 100 : 0;
+    var hedgeMatches = text.match(RE_HEDGE) || [];
+    var hedges = hedgeMatches.length;
+    var avgSent = sents.length ? Math.round(len / sents.length) : len;
+    var com = 3.4;
+    if (fillerCount === 0) com += 0.4;
+    else if (fillerCount <= 2) com -= 0.3; else com -= 1.0;
+    if (fillerRate >= 4) com -= 0.4;
+    if (hedges >= 1) com -= 0.3;
+    if (hedges >= 2) com -= 0.3;
+    if (avgSent > 90) com -= 0.4; else if (avgSent >= 15 && avgSent <= 80) com += 0.3;
+    if (delivery.pace === 'fast' || delivery.pace === 'slow') com -= 0.4; else if (delivery.pace === 'good') com += 0.2;
+    if (RE_CONFIDENT.test(text)) com += 0.3;
+    if (len < 25) com -= 0.9;
+
+    var criteria = {
+      relevance: clampScore5(rel), depth: clampScore5(depth),
+      structure: clampScore5(st), communication: clampScore5(com)
+    };
+
+    var notes = {
+      relevance: (qTerms.length ? ('질문 핵심어 ' + qHits + '/' + qTerms.length + ' 일치') : '질문 문맥 없음') + ' · ' + len + '자' + (concrete ? ' · 구체 근거 포함' : ' · 구체 근거 부족'),
+      depth: nums ? ('수치 ' + nums + '개' + (flags.baseline ? ' + 기준선' : ' (기준선 없음)') + (flags.hypothesis ? ' · 가설·검증' : '') + (flags.repro ? ' · 재현' : '')) : '성과 수치 없음',
+      structure: sents.length <= 1 ? '한 문장으로 이어져 구조가 드러나지 않음' : ('문장 ' + sents.length + '개' + (connector ? ' · 연결 표현 있음' : ' · 연결 표현 없음') + ' · STAR 신호 ' + starCats + '/3'),
+      communication: '필러 ' + fillerCount + '개' + (delivery.fillers && delivery.fillers[0] ? ' (' + delivery.fillers[0].word + ')' : '') +
+        (delivery.rate != null ? (' · ' + (lang === 'en' ? delivery.rate + ' WPM' : delivery.rate + '자/분')) : '') + ' · 평균 문장 ' + avgSent + '자'
+    };
+
+    var strengths = [];
+    if (flags.baseline && nums) strengths.push('기준선과 결과 수치를 함께 제시해 개선 폭이 드러납니다.');
+    else if (nums) strengths.push('수치 ' + nums + '개로 성과를 구체적으로 뒷받침했습니다.');
+    if (flags.ownership && !flags.dependency) strengths.push('본인이 결정한 범위를 1인칭으로 분리했습니다.');
+    if (flags.hypothesis) strengths.push('가설과 검증 과정이 드러납니다.');
+    if (flags.repro) strengths.push('재현·확장 가능성을 언급했습니다.');
+    if (flags.impact && strengths.length < 3) strengths.push('비즈니스 임팩트를 언급했습니다.');
+    if (fillerCount === 0 && strengths.length < 3) strengths.push('필러 표현 없이 또렷하게 전달했습니다.');
+    if (criteria.structure >= 4 && strengths.length < 3) strengths.push('상황 → 행동 → 결과 흐름이 잡혀 있습니다.');
+
+    var improvements = [];
+    if (!nums) improvements.push('결과를 숫자로 말하세요. “이전 수치 → 바꾼 것 → 결과 수치” 순서면 충분합니다.');
+    else if (!flags.baseline) improvements.push('수치에 기준선을 붙이세요. “이전 대비 몇 %”처럼 말하면 크기가 보입니다.');
+    if (!flags.ownership) improvements.push('본인이 결정한 것과 팀·외부가 한 일을 나눠 말하세요.');
+    if (!flags.impact) improvements.push('성과를 매출·비용·시간·품질 중 하나로 환산해 마무리하세요.');
+    if (!flags.repro) improvements.push('같은 방식을 다른 상황에 적용할 조건을 한 문장 덧붙이세요.');
+    if (fillerCount >= 2) improvements.push('필러 표현(' + delivery.fillers.slice(0, 2).map(function (f) { return f.word; }).join(', ') + ')을 줄이고 잠깐 멈춤으로 바꾸세요.');
+    if (criteria.structure <= 2) improvements.push('결론을 첫 문장에 두고 상황·행동·결과 순서로 나눠 말하세요.');
+    if (len < 60) improvements.push('답변이 짧습니다. 근거를 한 문장 더 붙여 3~4문장으로 말해 보세요.');
+
+    var guide = buildRewriteGuide(text, flags, stage);
+
+    return {
+      source: 'demo',
+      criteria: criteria,
+      notes: notes,
+      strengths: strengths.slice(0, 3).length ? strengths.slice(0, 3) : ['질문에 성실히 답했습니다.'],
+      improvements: improvements.slice(0, 3).length ? improvements.slice(0, 3) : ['핵심 요소가 모두 들어 있습니다. 이제 시간을 줄여 말해 보세요.'],
+      guide: guide,
+      delivery: delivery,
+      improvedAnswer: null,
+      stats: { qHits: qHits, qTerms: qTerms.length, nums: nums, starCats: starCats, sents: sents.length, connector: connector, avgSent: avgSent, len: len, fillerCount: fillerCount }
+    };
+  }
+
+  /* ----- rewrite guide (demo): rearrange the candidate's own sentences only ----- */
+  function buildRewriteGuide(text, flags, stage) {
+    var t = clean(text || '').replace(/\s+/g, ' ').trim();
+    flags = flags || {};
+    var sents = splitSentences(t);
+    var ms = perfMetricsOf(t);
+    var taken = {};
+    function pick(re) {
+      for (var i = 0; i < sents.length; i++) {
+        if (taken[i]) continue;
+        if (re.test(sents[i])) { taken[i] = 1; return sents[i]; }
+      }
+      return '';
+    }
+    var resultSent = pick(/(늘었|늘렸|줄었|줄였|개선|절감|단축|달성|향상|확보|증가|감소|%|배로|억|만원|증명)/);
+    var sit = pick(RE_SIT);
+    var act = pick(RE_ACT);
+    var hyp = pick(/(가설|검증|실험|A\/B|테스트|원인|반증|수정|틀렸|오판)/);
+    var rep = pick(/(재현|확장|표준화|적용|전사|반복|문서화|프로세스|가이드|템플릿)/);
+    /* 오프닝이 첫 결과 문장을 인용하므로, 결과 칸에는 아직 안 쓴 다른 수치 문장을 씁니다. */
+    var result2 = pick(/(늘었|늘렸|줄었|줄였|개선|절감|단축|달성|향상|확보|증가|감소|%|배로|억|만원|증명)/);
+
+    var outline = [];
+    outline.push({ label: '상황·기준선', text: sit || '[이전 수치와 상황 한 문장 — 예: 도입 전에는 ○○이었습니다]', placeholder: !sit });
+    outline.push({ label: '행동(본인 기여)', text: act || '[내가 직접 결정한 것] · [팀·외부가 한 일]', placeholder: !act });
+    if (stage === 2 || stage === 0 || hyp) outline.push({ label: '가설·검증', text: hyp || '[틀렸던 가설] → [확인한 데이터] → [수정한 시점]', placeholder: !hyp });
+    outline.push({ label: '결과', text: result2 || '[기준선 대비 결과 수치]', placeholder: !result2 });
+    outline.push({ label: '재현·마무리', text: rep || '[다른 조직·상품에 적용할 조건과 첫 90일 목표]', placeholder: !rep });
+
+    var opening = resultSent ? ('“먼저 결론부터 말씀드리면, ' + resultSent + '”') : '“먼저 결론부터 말씀드리면, [핵심 성과 한 문장]”';
+
+    var weak = [];
+    var WEAK_DEFS = [
+      { re: /그냥/g, hint: '이유·기준으로 바꾸세요. “~라는 판단으로”' },
+      { re: /(약간|좀)/g, hint: '판단을 흐리는 표현입니다. 수치나 기준으로 바꾸세요.' },
+      { re: /(아마|잘 모르겠|자신은 없|확실하지)/g, hint: '확신을 낮춥니다. 아는 범위와 확인할 방법을 나눠 말하세요.' },
+      { re: /(너무|엄청|되게|진짜)/g, hint: '구체 수치로 바꾸세요.' },
+      { re: /(뭐랄까|있잖아요|있잖아)/g, hint: '말할 때 나오는 습관어입니다. 잠깐 멈춤으로 바꾸세요.' }
+    ];
+    WEAK_DEFS.forEach(function (w) {
+      var m = t.match(w.re);
+      if (!m || !m.length) return;
+      var uniqPhrase = m.filter(function (x, i, a) { return a.indexOf(x) === i; }).slice(0, 2).join('·');
+      weak.push({ phrase: uniqPhrase, count: m.length, hint: w.hint });
+    });
+    var fillers = findFillers(t);
+    fillers.forEach(function (f) {
+      if (weak.some(function (w) { return w.phrase.indexOf(f.word) !== -1; })) return;
+      weak.push({ phrase: f.word, count: f.count, hint: '말할 때 나오는 습관어입니다. 잠깐 멈춤으로 바꾸세요.' });
+    });
+    weak = weak.slice(0, 4);
+
+    var missing = [];
+    if (ms.length && !flags.baseline) missing.push('기준선(이전 수치)');
+    if (!ms.length) missing.push('결과 수치');
+    if (!flags.ownership) missing.push('본인 기여 범위');
+    if (!flags.impact) missing.push('비즈니스 임팩트');
+    if (stage === 2 && !flags.hypothesis) missing.push('실패한 가설과 수정 근거');
+    if (!sit) missing.push('상황·배경 한 문장');
+    if (!flags.repro) missing.push('재현 방식');
+    missing = missing.slice(0, 5);
+
+    return {
+      kind: 'guide',
+      note: '내장 규칙 기반 가이드입니다. AI가 새 문장을 지어내지 않고, 답변에 있던 문장만 다시 배치했습니다. 빈 곳은 [대괄호]로 남겼습니다.',
+      opening: opening,
+      outline: outline,
+      weak: weak,
+      missing: missing,
+      facts: ms.map(function (m) { return m.raw; }).slice(0, 6)
+    };
+  }
+
+  /* Guard for AI rewrites: reject any number that is not in the candidate's own text. */
+  function numbersNotIn(improved, sources) {
+    var srcNums = {};
+    (sources || []).join(' ').match(/\d+(?:[.,]\d+)?/g) && (sources || []).join(' ').match(/\d+(?:[.,]\d+)?/g).forEach(function (n) { srcNums[n.replace(/,/g, '')] = 1; });
+    var cleaned = String(improved || '').replace(/\[[^\]]*\]/g, ' ');
+    var bad = [];
+    (cleaned.match(/\d+(?:[.,]\d+)?/g) || []).forEach(function (n) {
+      var k = n.replace(/,/g, '');
+      if (!srcNums[k] && bad.indexOf(n) === -1) bad.push(n);
+    });
+    return bad;
+  }
+  function safeImproved(candidate, sources) {
+    var text = typeof candidate === 'string' ? candidate.trim() : '';
+    if (!text) return null;
+    var bad = numbersNotIn(text, sources || []);
+    if (bad.length) return { text: '', rejected: bad };
+    return { text: text.slice(0, 1800), rejected: null };
+  }
+
+  function mergeFlags(evals) {
+    var f = { baseline: false, hypothesis: false, ownership: false, dependency: false, impact: false, repro: false };
+    (evals || []).forEach(function (e) {
+      if (e && e.flags) Object.keys(f).forEach(function (k) { if (e.flags[k]) f[k] = true; });
+    });
+    return f;
+  }
+
+  function aggregateList(reviews, key, max) {
+    var counts = {}, order = [];
+    (reviews || []).forEach(function (r) {
+      ((r && r[key]) || []).forEach(function (item) {
+        if (!counts[item]) { counts[item] = 0; order.push(item); }
+        counts[item]++;
+      });
+    });
+    order.sort(function (a, b) { return counts[b] - counts[a]; });
+    return order.slice(0, max);
+  }
+
+  function aggregateNotes(reviews, evals) {
+    var n = reviews.length || 1;
+    var nums = 0, baseN = 0, hypN = 0, repN = 0, connN = 0, sentSum = 0, avgSentSum = 0, fillerN = 0, qHitSum = 0, qTermSum = 0, starSum = 0;
+    reviews.forEach(function (r, i) {
+      var st = r.stats || {};
+      fillerN += st.fillerCount || 0;
+      sentSum += st.sents || 0;
+      avgSentSum += st.avgSent || 0;
+      qHitSum += st.qHits || 0; qTermSum += st.qTerms || 0;
+      starSum += st.starCats || 0;
+      if (st.connector) connN++;
+      var ev = evals && evals[i];
+      if (ev) {
+        nums += (ev.metrics || []).length;
+        if (ev.flags && ev.flags.baseline) baseN++;
+        if (ev.flags && ev.flags.hypothesis) hypN++;
+        if (ev.flags && ev.flags.repro) repN++;
+      }
+    });
+    return {
+      relevance: qTermSum ? ('질문 핵심어 평균 ' + Math.round(qHitSum / n) + '/' + Math.round(qTermSum / n) + ' 일치') : '질문 문맥 없음 · 답변 ' + reviews.length + '개',
+      depth: '수치 총 ' + nums + '개 · 기준선 ' + baseN + '/' + n + '개 답변 · 가설 ' + hypN + '/' + n + ' · 재현 ' + repN + '/' + n,
+      structure: '문장 평균 ' + Math.round(sentSum / n) + '개 · 연결 표현 ' + connN + '/' + n + ' · STAR 신호 평균 ' + (Math.round((starSum / n) * 10) / 10) + '/3',
+      communication: '필러 총 ' + fillerN + '개 · 평균 문장 ' + Math.round(avgSentSum / n) + '자'
+    };
+  }
+
+  /* One rubric + rewrite bundle for a 3-stage drill (used by demo report, AI fallback and legacy snapshots). */
+  function drillSummary(claim, answers, evals) {
+    var reviews = [];
+    (answers || []).forEach(function (a, i) {
+      var text = String(a || '').trim();
+      if (!text) return;
+      reviews.push(demoReview({ text: text, question: '', stage: i + 1, evalResult: (evals || [])[i] }));
+    });
+    var crits = reviews.map(function (r) { return r.criteria; });
+    var combined = (answers || []).filter(Boolean).map(function (a) { return clean(a); }).join(' ');
+    var flags = mergeFlags(evals);
+    var guide = buildRewriteGuide(combined, flags, 0);
+    return {
+      reviews: reviews,
+      rubric: averageCriteria(crits),
+      rubricNotes: aggregateNotes(reviews, evals),
+      strengths: aggregateList(reviews, 'strengths', 3),
+      improvements: aggregateList(reviews, 'improvements', 3),
+      guide: guide,
+      improvedAnswer: null,
+      rubricSource: 'demo',
+      improvedRejected: []
+    };
+  }
+
+  /* ----- 12-week practice grid (fledgling ActivityHeatmap / utils/progress.js) ----- */
+  function dayKey(d) {
+    var dt = d instanceof Date ? d : new Date(d);
+    if (isNaN(dt.getTime())) return null;
+    return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+  }
+  function dayShift(key, days) {
+    var p = String(key).split('-');
+    return dayKey(new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]) + days));
+  }
+  function activityGrid(sessions, opts) {
+    opts = opts || {};
+    var weeks = opts.weeks || 12;
+    var today = opts.today || dayKey(opts.now || new Date());
+    var counts = {};
+    (sessions || []).forEach(function (s) {
+      var k = dayKey(s && s.at);
+      if (k) counts[k] = (counts[k] || 0) + 1;
+    });
+    var p = today.split('-');
+    var wd = (new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])).getDay() + 6) % 7; /* Monday = 0 */
+    var start = dayShift(today, -(weeks - 1) * 7 - wd);
+    var grid = [], practiceDays = 0, inWindow = 0;
+    for (var w = 0; w < weeks; w++) {
+      var col = [];
+      for (var d = 0; d < 7; d++) {
+        var k = dayShift(start, w * 7 + d);
+        var future = k > today;
+        col.push({ day: k, count: future ? null : (counts[k] || 0) });
+      }
+      grid.push(col);
+    }
+    Object.keys(counts).forEach(function (k) {
+      if (k >= start && k <= today) { practiceDays++; inWindow += counts[k]; }
+    });
+    return { weeks: grid, start: start, today: today, practiceDays: practiceDays, sessions: inWindow };
+  }
+
+  function pushCriteriaVals(vals, c) {
+    CRITERIA.forEach(function (cr) {
+      var v = c ? Number(c[cr.key]) : NaN;
+      if (isFinite(v) && v >= 1 && v <= 5) vals.push(v);
+    });
+  }
+
+  /* Average 4-axis score across saved sessions. Old sessions saved before the rubric
+     existed are scored on the fly from their stored answers (same rule-based rubric). */
+  function sessionRubricAverage(sessions) {
+    var vals = [];
+    (sessions || []).forEach(function (s) {
+      var snap = s && s.snap;
+      if (!snap) return;
+      if (s.type === 'drill') {
+        var got = false;
+        if (Array.isArray(snap.reviews)) {
+          snap.reviews.forEach(function (r) { if (r && r.criteria) { pushCriteriaVals(vals, r.criteria); got = true; } });
+        }
+        if (!got && snap.report && snap.report.rubric) { pushCriteriaVals(vals, snap.report.rubric); got = true; }
+        if (!got && Array.isArray(snap.answers) && snap.answers.length) {
+          snap.answers.forEach(function (a, i) {
+            var text = String(a || '').trim(); if (!text) return;
+            var rev = demoReview({ text: text, question: '', stage: i + 1, evalResult: (snap.evals || [])[i] });
+            pushCriteriaVals(vals, rev.criteria);
+          });
+        }
+      } else if (s.type === 'quick' && Array.isArray(snap.transcript)) {
+        snap.transcript.forEach(function (t) {
+          if (!t || !t.answer) return;
+          if (t.review && t.review.criteria) { pushCriteriaVals(vals, t.review.criteria); return; }
+          var rev = demoReview({ text: t.answer, question: t.question || '', stage: 1, delivery: t.delivery });
+          pushCriteriaVals(vals, rev.criteria);
+        });
+      }
+    });
+    if (!vals.length) return null;
+    return Math.round((sum(vals) / vals.length) * 10) / 10;
+  }
+
+  /* Merge an AI quick-call review into the briefing. Missing fields fall back to the demo review. */
+  function applyQuickAiReviews(brief, out, extraSources) {
+    if (!brief || !out || !Array.isArray(out.reviews)) return false;
+    var changed = false;
+    out.reviews.forEach(function (rv) {
+      var i = Number(rv && rv.index);
+      if (!isFinite(i) || i < 0 || !brief.transcript || i >= brief.transcript.length) return;
+      var item = brief.transcript[i];
+      if (!item || !item.answer) return;
+      var crit = normalizeCriteria(rv && rv.rubric);
+      if (!crit) return;
+      var base = item.review || demoReview({ text: item.answer, question: item.question || '', stage: 1, delivery: item.delivery });
+      var imp = '', rejected = [];
+      if (typeof rv.improvedAnswer === 'string' && rv.improvedAnswer.trim()) {
+        var chk = safeImproved(rv.improvedAnswer, [item.answer, item.question || ''].concat(extraSources || []));
+        if (chk && chk.text) imp = chk.text; else if (chk && chk.rejected) rejected = chk.rejected;
+      }
+      var rn = rv.notes && typeof rv.notes === 'object' ? rv.notes : null;
+      item.review = {
+        source: 'llm',
+        criteria: crit,
+        notes: rn ? {
+          relevance: String(rn.relevance || base.notes.relevance).slice(0, 140),
+          depth: String(rn.depth || base.notes.depth).slice(0, 140),
+          structure: String(rn.structure || base.notes.structure).slice(0, 140),
+          communication: String(rn.communication || base.notes.communication).slice(0, 140)
+        } : base.notes,
+        strengths: cleanList(rv.strengths, 3).length ? cleanList(rv.strengths, 3) : base.strengths,
+        improvements: cleanList(rv.improvements, 3).length ? cleanList(rv.improvements, 3) : base.improvements,
+        guide: base.guide,
+        delivery: item.delivery || base.delivery,
+        improvedAnswer: imp || null,
+        improvedRejected: rejected,
+        stats: base.stats
+      };
+      changed = true;
+    });
+    return changed;
+  }
+
+  async function aiQuickReview(questions, transcript, personaId, role, ctx) {
+    ctx = ctx || {};
+    var system = personaPrompt(personaId, 'standard', role);
+    var answered = (transcript || []).filter(function (t) { return t && t.answer; });
+    if (!answered.length) return null;
+    var blocks = answered.map(function (t) {
+      return '[' + (t.i + 1) + '번 질문] ' + safeSlice(t.question, 400) + '\n[답변 ' + (t.i + 1) + '] ' + safeSlice(t.answer, 1500);
+    }).join('\n\n');
+    var jd = ctx.jd ? safeSlice(ctx.jd, 1200) : '';
+    var weakest = typeof ctx.weakestIndex === 'number' ? ctx.weakestIndex : answered[0].i;
+    var user = '통화 답변 리뷰: 아래 5분 통화 형식 면접의 답변들을 평가하세요.\n' +
+      '각 답변을 4축 rubric(1=낮음~5=높음 정수)으로 채점합니다: relevance(질문에 직접 답했는지), depth(구체 사례·수치·트레이드오프), structure(논리적 흐름·STAR), communication(명료하고 간결한 표현).\n' +
+      '각 답변마다 잘한 점 1-2개, 보완할 점 1-2개를 쓰고, ' + (weakest + 1) + '번 답변만 improvedAnswer(지원자의 실제 사실·숫자만 살려 1인칭 150단어 이내로 다듬은 강화 버전)를 작성하세요. 없는 숫자·성과는 절대 만들지 말고 필요한 수치는 [대괄호]로 남기세요.\n' +
+      (jd ? '\n[채용공고(JD) 일부]\n' + jd + '\n' : '') +
+      '\n[질문과 답변]\n' + blocks +
+      '\n\nJSON: {"reviews":[{"index":0,"rubric":{"relevance":1,"depth":1,"structure":1,"communication":1},"strengths":[""],"improvements":[""],"improvedAnswer":"(지정된 답변만)"}]}';
+    var out = parseJSON(await callLLM(system, user));
+    return out;
+  }
+
+  /* ---------------------------------------------------------
      export
      --------------------------------------------------------- */
   PACE.util = {
@@ -4096,6 +4914,14 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
   PACE.roles = { list: ROLES, generic: GENERIC_ROLE, byId: roleById, detect: detectRole, resolve: resolveRole, block: roleBlock, kpiCheck: roleKpiCheck };
   PACE.briefing = { build: buildQuickBriefing, refine: refineAnswer, axisStats: axisStats };
   PACE.sheet = { fromFit: cardFromFit, fromDrill: cardFromDrill, fromSens: cardFromSens, fromQuick: cardFromQuick, upsert: upsertCard };
+  PACE.review = {
+    CRITERIA: CRITERIA, detectLang: detectLang, findFillers: findFillers, analyzeDelivery: analyzeDelivery,
+    deliverySummary: deliverySummary, formatClock: formatClock, demoReview: demoReview, buildRewriteGuide: buildRewriteGuide,
+    normalizeCriteria: normalizeCriteria, averageCriteria: averageCriteria, overallCriteria: overallCriteria,
+    safeImproved: safeImproved, numbersNotIn: numbersNotIn, drillSummary: drillSummary,
+    applyQuickAiReviews: applyQuickAiReviews, activityGrid: activityGrid, sessionRubricAverage: sessionRubricAverage,
+    dayKey: dayKey
+  };
   PACE.engine = {
     analyzeFit: analyzeFit, extractRequirements: extractRequirements, reqKey: reqKey,
     evalAnswer: evalAnswer, demoDrillQuestion: demoDrillQuestion, demoDrillReport: demoDrillReport,
@@ -4107,7 +4933,7 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
     activeProvider: activeProvider, engineLabel: engineLabel, callLLM: callLLM, parseJSON: parseJSON,
     errorText: errorText, networkErrorText: networkErrorText,
     aiFit: aiFit, aiSensitive: aiSensitive, aiDrillQuestion: aiDrillQuestion, aiDrillReport: aiDrillReport,
-    aiQuickQuestions: aiQuickQuestions, personaPrompt: personaPrompt,
+    aiQuickQuestions: aiQuickQuestions, aiQuickReview: aiQuickReview, personaPrompt: personaPrompt,
     PROMPT_BOUNDARY: PROMPT_BOUNDARY, MAX_OUTPUT_TOKENS: LLM_MAX_OUTPUT_TOKENS, maskPII: maskPII
   };
 })(window);
@@ -4118,7 +4944,7 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
 (function (global) {
   'use strict';
   var PACE = global.PACE;
-  var U = PACE.util, D = PACE.data, E = PACE.engine, AI = PACE.ai, state = PACE.state;
+  var U = PACE.util, D = PACE.data, E = PACE.engine, AI = PACE.ai, state = PACE.state, RV = PACE.review;
   var $ = U.$, $$ = U.$$, esc = U.esc;
 
   var VIEWS = ['home', 'fit', 'drill', 'sensitive', 'quick', 'sheet'];
@@ -4126,6 +4952,7 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
   var drillDraft = '';
   var fitToken = 0;
   var quick = null;
+  var quickAiPendingBrief = null, quickSummaryBrief = null;
 
   /* ---------------------------------------------------------
      small UI helpers
@@ -4670,9 +5497,265 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
     syncTrialBar();
   }
 
+  /* ---------------------------------------------------------
+     review UI — 4-axis rubric, delivery chips, rewrite guide, 12-week heatmap
+     (fledgling port · see PACE core block for the MIT attribution)
+     --------------------------------------------------------- */
+  function fmtScore(v) {
+    if (v == null || !isFinite(Number(v))) return '–';
+    var n = Math.round(Number(v) * 10) / 10;
+    return Math.abs(n - Math.round(n)) < 0.05 ? String(Math.round(n)) : n.toFixed(1);
+  }
+  function scoreTone(v) { return v >= 4 ? 'is-good' : v >= 3 ? 'is-mid' : v >= 2 ? 'is-low' : 'is-bad'; }
+  function barTone(v) { return v >= 4.5 ? 'g4' : v >= 3.5 ? 'g3' : v >= 2.5 ? 'g2' : 'g1'; }
+
+  function rubricChipsHtml(criteria) {
+    if (!criteria) return '';
+    return '<div class="rv-chips">' + RV.CRITERIA.map(function (c) {
+      var v = Number(criteria[c.key]);
+      if (!isFinite(v)) return '';
+      return '<span class="rv-chip ' + scoreTone(v) + '" title="' + esc(c.desc) + '"><span>' + esc(c.label) + '</span><b>' + fmtScore(v) + '</b></span>';
+    }).join('') + '</div>';
+  }
+
+  function deliveryChipsHtml(d) {
+    if (!d) return '';
+    var chips = [];
+    if (d.durationSec > 0) chips.push('<span class="del-chip">' + (d.estimatedDuration ? '예상 발화 ' : '말한 시간 ') + RV.formatClock(d.durationSec) + '</span>');
+    if (d.lang === 'en') chips.push('<span class="del-chip">' + d.wordCount + '단어</span>');
+    else chips.push('<span class="del-chip">' + d.charCount + '자 · ' + d.wordCount + '어절</span>');
+    if (d.rate != null) {
+      var lbl = d.pace === 'fast' ? '빠름' : d.pace === 'slow' ? '느림' : '적정';
+      chips.push('<span class="del-chip">속도 ' + (d.lang === 'en' ? (d.rate + ' WPM') : (d.rate + '자/분 · ' + d.eojeolRate + '어절/분')) + ' · ' + lbl + '</span>');
+    }
+    if (d.fillerCount) {
+      var names = (d.fillers || []).slice(0, 2).map(function (f) { return f.word + '×' + f.count; }).join(', ');
+      chips.push('<span class="del-chip' + (d.fillerCount >= 3 ? ' is-warn' : '') + '">필러 ' + d.fillerCount + '개' + (names ? ' (' + esc(names) + ')' : '') + '</span>');
+    } else {
+      chips.push('<span class="del-chip">필러 없음</span>');
+    }
+    return '<div class="del-chips">' + chips.join('') + '</div>';
+  }
+
+  function rewriteGuideHtml(guide) {
+    if (!guide) return '';
+    var html = '<p class="rw-note">' + esc(guide.note || '') + '</p>';
+    html += '<div class="rw-open"><span class="lbl">오프닝</span>' + esc(guide.opening || '') + '</div>';
+    html += '<ol class="rw-outline">' + (guide.outline || []).map(function (o) {
+      return '<li class="' + (o.placeholder ? 'is-ph' : '') + '"><b>' + esc(o.label) + '</b><span>' + esc(o.text) + '</span></li>';
+    }).join('') + '</ol>';
+    if (guide.weak && guide.weak.length) {
+      html += '<div class="rw-sub">약한 표현</div><ul class="rw-weak">' + guide.weak.map(function (w) {
+        return '<li><b>' + esc(w.phrase) + (w.count > 1 ? ' ×' + w.count : '') + '</b> — ' + esc(w.hint) + '</li>';
+      }).join('') + '</ul>';
+    }
+    if (guide.missing && guide.missing.length) {
+      html += '<div class="rw-sub">빠진 요소</div><div class="tag-row">' + guide.missing.map(function (m) { return '<span class="tag">' + esc(m) + '</span>'; }).join('') + '</div>';
+    }
+    return html;
+  }
+
+  function reviewDetailsHtml(rev, opts) {
+    if (!rev) return '';
+    opts = opts || {};
+    var html = '';
+    if (rev.notes) {
+      html += '<ul class="rv-notes">' + RV.CRITERIA.map(function (c) {
+        return rev.notes[c.key] ? '<li><b style="color:var(--muted);font-weight:600">' + esc(c.label) + '</b> ' + esc(rev.notes[c.key]) + '</li>' : '';
+      }).join('') + '</ul>';
+    }
+    var st = rev.strengths || [], imp = rev.improvements || [];
+    if (st.length || imp.length) {
+      html += '<div class="rv-cols' + (st.length && imp.length ? '' : ' single') + '">' +
+        (st.length ? '<div><div class="rv-h good">잘한 점</div><ul class="rv-list good">' + st.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') +
+        (imp.length ? '<div><div class="rv-h warn">보완할 점</div><ul class="rv-list warn">' + imp.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') +
+        '</div>';
+    }
+    if (rev.improvedAnswer) {
+      html += '<div class="rw-ai">' + esc(rev.improvedAnswer) + '</div>';
+    } else if (!opts.hideGuide && rev.guide) {
+      html += '<div class="rw-sub" style="margin-top:12px">리라이트 가이드 · 내장</div>' + rewriteGuideHtml(rev.guide);
+    }
+    return html;
+  }
+
+  function rubricCardHtml(rv) {
+    if (!rv || !rv.rubric) return '';
+    var rows = RV.CRITERIA.map(function (c) {
+      var v = Number(rv.rubric[c.key]);
+      if (!isFinite(v)) return '';
+      var pct = Math.max(0, Math.min(100, (v / 5) * 100));
+      return '<div class="rub-row"><span class="rub-label">' + esc(c.label) + '</span>' +
+        '<div class="rub-track" aria-hidden="true"><div class="rub-fill ' + barTone(v) + '" style="width:' + pct + '%"></div></div>' +
+        '<span class="rub-score">' + fmtScore(v) + '/5</span></div>';
+    }).join('');
+    var notes = rv.notes ? RV.CRITERIA.map(function (c) {
+      return rv.notes[c.key] ? '<li><b style="color:var(--muted);font-weight:600">' + esc(c.label) + '</b> ' + esc(rv.notes[c.key]) + '</li>' : '';
+    }).join('') : '';
+    var st = rv.strengths || [], imp = rv.improvements || [];
+    var cols = '';
+    if (st.length || imp.length) {
+      cols = '<div class="rv-cols' + (st.length && imp.length ? '' : ' single') + '">' +
+        (st.length ? '<div><div class="rv-h good">잘한 점</div><ul class="rv-list good">' + st.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') +
+        (imp.length ? '<div><div class="rv-h warn">보완할 점</div><ul class="rv-list warn">' + imp.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') +
+        '</div>';
+    }
+    return '<div class="card rubric-card" id="rubricCard" style="margin-top:14px">' +
+      '<div class="card-head"><h3>4축 루브릭</h3><span class="spacer"></span><span class="badge ' + (rv.source === 'llm' ? 'badge-accent' : 'badge-neutral') + '">' + (rv.source === 'llm' ? 'AI 평가' : '내장 기준 · 규칙 기반') + '</span></div>' +
+      '<div class="rubric-list">' + rows + '</div>' +
+      (notes ? '<details class="rv-details"><summary>축별 점수 근거 보기</summary><ul class="rv-notes">' + notes + '</ul></details>' : '') +
+      cols + '</div>';
+  }
+
+  function rewriteCardHtml(rv, opts) {
+    if (!rv) return '';
+    opts = opts || {};
+    var hasAi = !!rv.improvedAnswer;
+    var isAi = rv.source === 'llm' && hasAi;
+    var body = '';
+    if (hasAi) {
+      body += '<div class="rw-ai">' + esc(rv.improvedAnswer) + '</div>' +
+        '<p class="rw-note">AI가 이 답변의 사실과 숫자만 살려 다듬었습니다. 원문에 없던 수치는 [대괄호]로 남깁니다.</p>';
+    } else {
+      if (rv.rejected && rv.rejected.length) body += '<p class="rw-note" style="color:#EDC581">AI 초안에 답변에 없던 수치(' + esc(rv.rejected.slice(0, 3).join(', ')) + ')가 들어 있어 내장 가이드로 대신했습니다.</p>';
+      if (rv.guide) body += rewriteGuideHtml(rv.guide);
+    }
+    if (!body) body = '<p class="rw-note">아직 리라이트 정보가 없습니다.</p>';
+    return '<div class="card" id="rewriteCard" style="margin-top:14px">' +
+      '<div class="card-head"><h3>' + esc(opts.title || '내 답변 리라이트') + '</h3><span class="spacer"></span><span class="badge ' + (isAi ? 'badge-accent' : 'badge-neutral') + '">Stronger Version · ' + (isAi ? 'AI 다듬기' : '내장 가이드') + '</span></div>' +
+      (opts.lead ? '<p class="tiny faint" style="line-height:1.6;margin-bottom:4px">' + esc(opts.lead) + '</p>' : '') +
+      body + '</div>';
+  }
+
+  function strongerCardInner(item, opts) {
+    opts = opts || {};
+    var rev = (item && item.review) || {};
+    var hasAi = !!rev.improvedAnswer;
+    var body;
+    if (hasAi) {
+      body = '<div class="rw-ai">' + esc(rev.improvedAnswer) + '</div><p class="rw-note">AI가 이 답변의 사실과 숫자만 살려 다듬었습니다. 원문에 없던 수치는 [대괄호]로 남깁니다.</p>';
+    } else if (rev.guide) {
+      body = rewriteGuideHtml(rev.guide);
+    } else body = '<p class="rw-note">이 답변에는 아직 리라이트 정보가 없습니다.</p>';
+    if (opts.pending) body = '<p class="rw-note">AI가 답변을 다듬는 중입니다… 지금은 내장 가이드를 먼저 보여 드립니다.</p>' + body;
+    return '<div class="card-head"><h3>내 답변 리라이트</h3><span class="spacer"></span><span class="badge ' + (hasAi ? 'badge-accent' : 'badge-neutral') + '">Stronger Version · ' + (hasAi ? 'AI 다듬기' : '내장 가이드') + '</span></div>' +
+      '<p class="tiny faint" style="line-height:1.6;margin-bottom:6px">가장 아쉬웠던 답변(' + ((Number(opts.index) || 0) + 1) + '번 질문)을 다시 구성한 버전입니다.</p>' + body;
+  }
+
+  function drillStageReview(d, stage, q, lastEval) {
+    var i = stage - 1;
+    var stored = d.reviews && d.reviews[i];
+    if (stored && stored.criteria) return stored;
+    return RV.demoReview({ text: (d.answers && d.answers[i]) || '', question: (q && q.q) || '', stage: stage, evalResult: lastEval });
+  }
+  function drillStageMiniHtml(d, stage, q, lastEval) {
+    var text = (d.answers && d.answers[stage - 1]) || '';
+    if (!text) return '';
+    var rev = drillStageReview(d, stage, q, lastEval);
+    return '<div class="rv-mini">' + rubricChipsHtml(rev.criteria) + deliveryChipsHtml(rev.delivery) +
+      '<details class="rv-details"><summary>점수 근거 · 잘한 점 · 리라이트 가이드</summary>' + reviewDetailsHtml(rev) + '</details></div>';
+  }
+
+  function drillReviewBundle(d) {
+    var r = (d && d.report) || {};
+    if (r.rubric) {
+      return {
+        rubric: r.rubric, notes: r.rubricNotes || null, strengths: r.strengths || [], improvements: r.improvements || [],
+        guide: r.guide || null, improvedAnswer: r.improvedAnswer || '', source: r.rubricSource === 'llm' ? 'llm' : 'demo',
+        rejected: r.improvedRejected || []
+      };
+    }
+    var s = RV.drillSummary((d && d.claim) || '', (d && d.answers) || [], (d && d.evals) || []);
+    return { rubric: s.rubric, notes: s.rubricNotes, strengths: s.strengths, improvements: s.improvements, guide: s.guide, improvedAnswer: '', source: 'demo', rejected: [] };
+  }
+
+  function ensureTranscriptReview(b) {
+    if (!b || !Array.isArray(b.transcript)) return;
+    b.transcript.forEach(function (t) {
+      if (!t || !t.answer) return;
+      if (!t.delivery) t.delivery = RV.analyzeDelivery(t.answer, { mode: 'text' });
+      if (!t.review) t.review = RV.demoReview({ text: t.answer, question: t.question || '', stage: 1, delivery: t.delivery });
+      if (!t.review.delivery && t.delivery) t.review.delivery = t.delivery;
+    });
+  }
+
+  function updateQuickReviewDom(b) {
+    if (!b) return;
+    if (quickSummaryBrief !== b) { /* another brief is on screen */ }
+    else {
+      $$('#quickSummary .rv-mini[data-qi]').forEach(function (el) {
+        var i = Number(el.getAttribute('data-qi'));
+        var t = b.transcript && b.transcript[i];
+        if (!t || !t.review) return;
+        var det = el.querySelector('details');
+        var wasOpen = !!(det && det.open);
+        el.innerHTML = rubricChipsHtml(t.review.criteria) + deliveryChipsHtml(t.delivery) +
+          '<details class="rv-details"' + (wasOpen ? ' open' : '') + '><summary>점수 근거 · 잘한 점 · 보완할 점</summary>' + reviewDetailsHtml(t.review, { hideGuide: true }) + '</details>';
+      });
+      var sc = $('#strongerCard');
+      if (sc && b.weakest && b.transcript && b.transcript[b.weakest.index]) {
+        sc.innerHTML = strongerCardInner(b.transcript[b.weakest.index], { index: b.weakest.index, pending: quickAiPendingBrief === b });
+      }
+      var avgEl = $('#quickRubricAvg');
+      if (avgEl) {
+        var avg = RV.averageCriteria((b.transcript || []).filter(function (t) { return t && t.answer && t.review; }).map(function (t) { return t.review.criteria; }));
+        avgEl.textContent = avg ? fmtScore(RV.overallCriteria(avg)) + '/5' : '—';
+      }
+    }
+  }
+
+  /* ----- home: 12-week practice heatmap (quiet progress) ----- */
+  function heatLevel(count) {
+    if (!count) return 0;
+    if (count === 1) return 1;
+    if (count === 2) return 2;
+    if (count <= 4) return 3;
+    return 4;
+  }
+  function heatTitle(cell) {
+    var d = new Date(cell.day + 'T00:00:00');
+    var label = (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+    if (cell.count === null) return label + ' · 아직 오지 않은 날';
+    return label + ' · 세션 ' + cell.count + '개';
+  }
+  function renderPracticePanel() {
+    var wrap = $('#practicePanel');
+    if (!wrap) return;
+    var grid = RV.activityGrid(state.sessions, { weeks: 12 });
+    var avg = RV.sessionRubricAverage(state.sessions);
+    var dayNames = ['월', '', '수', '', '금', '', ''];
+    var cells = '';
+    grid.weeks.forEach(function (col) {
+      col.forEach(function (cell) {
+        if (cell.count === null) { cells += '<span class="heat-cell is-future" aria-hidden="true"></span>'; return; }
+        var lv = heatLevel(cell.count);
+        cells += '<span class="heat-cell' + (lv ? ' l' + lv : '') + (cell.day === grid.today ? ' is-today' : '') + '" title="' + esc(heatTitle(cell)) + '" aria-label="' + esc(heatTitle(cell)) + '"></span>';
+      });
+    });
+    var startD = new Date(grid.start + 'T00:00:00');
+    var endD = new Date(grid.today + 'T00:00:00');
+    var range = (startD.getMonth() + 1) + '월 ' + startD.getDate() + '일 – ' + (endD.getMonth() + 1) + '월 ' + endD.getDate() + '일';
+    var html = '<div class="card heat-card" id="heatCard">' +
+      '<div class="card-head"><h3>최근 12주 연습</h3><span class="spacer"></span><span class="tiny faint">' + esc(range) + '</span></div>' +
+      '<div class="heat-top">' +
+        '<div class="heat-stat"><span class="k">연습한 날</span><span class="v">' + grid.practiceDays + '<small>일</small></span></div>' +
+        '<div class="heat-stat"><span class="k">세션</span><span class="v">' + grid.sessions + '<small>개</small></span></div>' +
+        '<div class="heat-stat"><span class="k">평균 루브릭</span><span class="v" id="heatAvg" title="답변에 쌓인 4축 루브릭 점수의 평균">' + (avg != null ? avg.toFixed(1) + '<small>/5</small>' : '—') + '</span></div>' +
+      '</div>' +
+      '<figure class="heat-fig"><div class="heat-grid-wrap">' +
+        '<div class="heat-days" aria-hidden="true">' + dayNames.map(function (d) { return '<span>' + d + '</span>'; }).join('') + '</div>' +
+        '<div class="heat-grid" role="img" aria-label="최근 12주 연습 기록: ' + grid.practiceDays + '일, 세션 ' + grid.sessions + '개">' + cells + '</div>' +
+      '</div>' +
+      '<figcaption class="heat-foot"><span class="heat-range">한 칸 = 하루 · 오늘은 테두리</span>' +
+        '<span class="heat-legend">적음 <span class="heat-cell"></span><span class="heat-cell l1"></span><span class="heat-cell l2"></span><span class="heat-cell l3"></span><span class="heat-cell l4"></span> 많음</span>' +
+      '</figcaption></figure></div>';
+    wrap.innerHTML = html;
+  }
+
   function renderSessions() {
     var wrap = $('#sessionList');
     if (!wrap) return;
+    renderPracticePanel();
     state.sessions = state.sessions.filter(function (s) { return s && typeof s === 'object'; });
     if (!state.sessions.length) {
       wrap.innerHTML = '<div class="empty"><b>아직 세션이 없습니다</b>첫 분석을 마치면 여기에 기록이 남습니다. 기록은 이 브라우저에만 저장됩니다.</div>';
@@ -5324,7 +6407,7 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
     };
   }
   function drillSnapshot(d) {
-    return { claim: d.claim, stage: d.stage, answers: d.answers, evals: d.evals, questions: d.questions, report: d.report, loading: false };
+    return { claim: d.claim, stage: d.stage, answers: d.answers, evals: d.evals, reviews: d.reviews || [], questions: d.questions, report: d.report, loading: false };
   }
   function sensSnapshot(r) {
     return { category: r.category, read: r.read, script: r.script, oneLine: r.oneLine, avoid: r.avoid, followups: r.followups, mode: r.mode };
@@ -5622,7 +6705,7 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
         fromFit: !!opts.fromFit
       };
     }
-    state.drill = { claim: claim, stage: 1, answers: [], evals: [], questions: [], report: null, loading: false, seed: seed };
+    state.drill = { claim: claim, stage: 1, answers: [], evals: [], reviews: [], questions: [], report: null, loading: false, seed: seed };
     PACE.store.countUsage('drill');
     go('drill');
     renderDrill();
@@ -5742,6 +6825,7 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
         critRow('수치', s.numbers) + '<div class="crit-fb">' + esc(lastEval.notes.numbers) + '</div>' +
         critRow('기여도', s.ownership) + '<div class="crit-fb">' + esc(lastEval.notes.ownership) + '</div>' +
         critRow('임팩트', s.impact) + '<div class="crit-fb">' + esc(lastEval.notes.impact) + '</div>' +
+        drillStageMiniHtml(d, stage, q, lastEval) +
         '<div class="divider"></div>' +
         '<div class="row wrap">' + (stage < 3
           ? '<button class="btn btn-primary" id="drillNext">' + (stage + 1) + '차 질문으로</button><span class="tiny faint">한 번 더 파고듭니다.</span>'
@@ -5799,6 +6883,7 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
     if (edit) edit.addEventListener('click', function () {
       state.drill.evals = state.drill.evals.slice(0, state.drill.stage - 1);
       state.drill.answers = state.drill.answers.slice(0, state.drill.stage - 1);
+      if (state.drill.reviews) state.drill.reviews = state.drill.reviews.slice(0, state.drill.stage - 1);
       renderDrill();
     });
   }
@@ -5817,6 +6902,13 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
     var ev = E.evalAnswer(text, d.stage);
     d.answers[d.stage - 1] = text;
     d.evals[d.stage - 1] = ev;
+    d.reviews = d.reviews || [];
+    d.reviews[d.stage - 1] = RV.demoReview({
+      text: text,
+      question: (d.questions[d.stage - 1] && d.questions[d.stage - 1].q) || '',
+      stage: d.stage,
+      evalResult: ev
+    });
     renderDrill();
     var box = $('#drillBody');
     if (box) box.scrollIntoView({ block: 'start', behavior: 'smooth' });
@@ -5831,7 +6923,7 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
     var report;
     try {
       if (AI.activeProvider() !== 'demo') {
-        try { report = await AI.aiDrillReport(d.claim, d.answers, d.evals, state.persona, roleState().role); }
+        try { report = await AI.aiDrillReport(d.claim, d.answers, d.evals, state.persona, roleState().role, { jd: state.jd }); }
         catch (err) { toast('AI 리포트를 받지 못해 내장 엔진으로 만들었습니다. (' + AI.errorText(err) + ')', 'err'); report = null; }
       }
       if (!state.drill || state.drill !== d) return;
@@ -5871,6 +6963,10 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
       '<div class="divider"></div>' +
       critRow('논리', sc.logic) + critRow('수치', sc.numbers) + critRow('기여도', sc.ownership) + critRow('임팩트', sc.impact) +
       '</div>';
+
+    var rv = drillReviewBundle(d);
+    html += rubricCardHtml(rv);
+    html += rewriteCardHtml(rv, { title: '내 답변 리라이트', lead: '세 답변을 하나로 합쳐 다시 구성한 강화 버전입니다.' });
 
     html += '<div class="card" style="margin-top:14px"><div class="card-head"><h3>면접관 예상 반박</h3><span class="spacer"></span><span class="badge badge-danger">' + r.rebuttals.length + '</span></div>';
     r.rebuttals.forEach(function (x) {
@@ -6160,7 +7256,7 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
       quick = {
         active: false, phase: 'idle', endAt: 0, timerId: null,
         questions: [], idx: 0, answers: [], evals: [], transcript: '', interim: '',
-        recognition: null, listening: false, silenceId: null, startedAt: 0,
+        recognition: null, listening: false, silenceId: null, startedAt: 0, listenStartedAt: 0,
         muted: false, summary: null, briefing: null, role: null, mode: 'demo', feedback: ''
       };
     }
@@ -6276,6 +7372,8 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
     q.listenFail = false;
     q.micToastShown = false;
     q.feedback = '';
+    q.listenStartedAt = 0;
+    quickAiPendingBrief = null;
     q.startedAt = Date.now();
     q.endAt = Date.now() + 5 * 60 * 1000;
     q.role = roleRes.role;
@@ -6309,6 +7407,7 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
     q.idx = i;
     q.transcript = '';
     q.interim = '';
+    q.listenStartedAt = 0;
     q.phase = 'asking';
     var question = q.questions[i];
     if (!question) { quickFinish(); return; }
@@ -6403,6 +7502,7 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
           }, 320);
         }
       };
+      q.listenStartedAt = Date.now();
       rec2.start();
       q.listening = true;
       q.phase = 'listening';
@@ -6427,7 +7527,7 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
     q.silenceId = setTimeout(function () {
       if (!q.active || q.phase !== 'listening' || q.idx !== i) return;
       var text = (q.transcript + ' ' + (q.interim || '')).trim();
-      if (text.length >= 8) quickFinalize(i, text);
+      if (text.length >= 8) quickFinalize(i, text, { source: 'voice' });
       else if (text.length) callPhase('조금 더 말씀해 주세요');
     }, SILENCE_MS);
   }
@@ -6442,7 +7542,7 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
     q.listening = false;
   }
 
-  function quickFinalize(i, textOverride) {
+  function quickFinalize(i, textOverride, opts) {
     var q = quick;
     if (!q || !q.active) return;
     if (q.phase === 'evaluating' || q.phase === 'between') return;
@@ -6456,7 +7556,10 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
     callSetLive('코치 피드백', true);
     callPhase('답변 분석 중');
     var ev = E.evalAnswer(text, 1);
-    q.answers.push({ text: text, score: ev.total, note: ev.notes[ev.total >= 70 ? 'numbers' : 'logic'] });
+    var viaVoice = !!(opts && opts.source === 'voice');
+    var spokenSec = null;
+    if (viaVoice && q.listenStartedAt) spokenSec = Math.max(1, Math.round((Date.now() - q.listenStartedAt) / 1000));
+    q.answers.push({ text: text, score: ev.total, note: ev.notes[ev.total >= 70 ? 'numbers' : 'logic'], mode: viaVoice ? 'voice' : 'text', durationSec: spokenSec });
     q.evals.push(ev);
     q.transcript = '';
     q.interim = '';
@@ -6572,8 +7675,9 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
     });
     q.summary = brief;
     q.briefing = brief;
+    var qrec = null;
     if (answered > 0) {
-      var qrec = PACE.store.addSession({
+      qrec = PACE.store.addSession({
         type: 'quick',
         title: '5분 통화 · ' + answered + '문항',
         meta: D.PERSONAS[state.persona].short + (hasTTS() ? ' · 음성' : ' · 텍스트'),
@@ -6583,7 +7687,29 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
       renderSessions();
       addSheetCard(PACE.sheet.fromQuick(brief, sheetMeta(q.role, qrec.id)));
     }
+    var useAiReview = answered > 0 && AI.activeProvider() !== 'demo';
+    if (useAiReview) quickAiPendingBrief = brief;
     renderQuickSummary(brief);
+    if (useAiReview) {
+      var reviewFor = brief;
+      var reviewCtx = { jd: state.jd, weakestIndex: brief.weakest ? brief.weakest.index : 0 };
+      (function () {
+        var reviewTranscript = (reviewFor.transcript || []).map(function (t) { return { i: t.i, question: t.question, answer: t.answer }; });
+        AI.aiQuickReview(q.questions.map(function (x) { return x.q; }), reviewTranscript, state.persona, q.role || roleState().role, reviewCtx).then(function (out) {
+          var pool = [state.jd].concat((reviewFor.transcript || []).map(function (t) { return (t.answer || '') + ' ' + (t.question || ''); }));
+          var applied = RV.applyQuickAiReviews(reviewFor, out, pool);
+          if (quickAiPendingBrief === reviewFor) quickAiPendingBrief = null;
+          updateQuickReviewDom(reviewFor);
+          if (applied && qrec) {
+            var srec = state.sessions.filter(function (x) { return x.id === qrec.id; })[0];
+            if (srec) { srec.snap = quickSnapshot(reviewFor); PACE.store.save(); }
+          }
+        }).catch(function () {
+          if (quickAiPendingBrief === reviewFor) quickAiPendingBrief = null;
+          updateQuickReviewDom(reviewFor);
+        });
+      })();
+    }
     if (!silent) {
       setTimeout(function () {
         if (!quick || quick.phase !== 'done' || state.view !== 'quick') return;
@@ -6601,6 +7727,8 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
 
   function renderQuickSummary(b) {
     var names = D.AXIS_NAME;
+    ensureTranscriptReview(b);
+    quickSummaryBrief = b;
     if (!b.answered) {
       $('#quickSummary').innerHTML = '<div class="card retry-card" id="quickRetryCard" style="margin-top:14px">' +
         '<div class="card-head"><h3>답변이 기록되지 않았어요</h3><span class="spacer"></span><span class="badge badge-warn">0 / ' + b.total + '</span></div>' +
@@ -6616,16 +7744,27 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
     }
     var strongest = names[b.bestAxis] || '—';
     var weakest = names[b.worstAxis] || '—';
+    var answeredItems = (b.transcript || []).filter(function (t) { return t && t.answer && t.review; });
+    var avgCrit = RV.averageCriteria(answeredItems.map(function (t) { return t.review.criteria; }));
+    var avgCrit5 = avgCrit ? RV.overallCriteria(avgCrit) : null;
+    var totalFill = 0;
+    answeredItems.forEach(function (t) { totalFill += (t.delivery && t.delivery.fillerCount) || 0; });
     var html = '<div class="card" style="margin-top:14px"><div class="card-head"><h3>통화 요약</h3><span class="spacer"></span><span class="badge badge-accent">' + fmtDate(b.at) + '</span></div>' +
       '<div class="quick-stats"><div><div class="k">답변</div><div class="v">' + b.answered + ' / ' + b.total + '</div></div>' +
       '<div><div class="k">평균</div><div class="v">' + (b.answered ? b.score + '점' : '—') + '</div></div>' +
+      '<div><div class="k">4축 루브릭</div><div class="v" id="quickRubricAvg">' + (avgCrit5 != null ? fmtScore(avgCrit5) + '/5' : '—') + '</div></div>' +
       '<div><div class="k">가장 약한 축</div><div class="v" style="font-size:13px">' + esc(b.answered ? weakest : '—') + '</div></div></div>';
     if (b.answered) {
-      html += '<div class="divider"></div><div class="tiny faint">가장 안정적: ' + esc(strongest) + ' · 보강: ' + esc(weakest) + ' · ' + b.answered + '개 답변</div>';
+      html += '<div class="divider"></div><div class="tiny faint">가장 안정적: ' + esc(strongest) + ' · 보강: ' + esc(weakest) + ' · ' + b.answered + '개 답변 · 필러 ' + totalFill + '개</div>';
       b.transcript.forEach(function (t) {
         html += '<div style="padding:8px 0;border-top:1px solid var(--line-soft)"><div class="tiny faint">질문 ' + (t.i + 1) + ' · ' + (t.score !== null ? t.score + '점' : '답변 없음') + '</div>' +
           '<div class="small" style="color:var(--text);margin-top:2px">' + esc(t.question) + '</div>' +
-          '<div class="small" style="color:var(--text-2);margin-top:4px">' + esc(U.truncate(t.answer || '답변 없음', 220)) + '</div></div>';
+          '<div class="small" style="color:var(--text-2);margin-top:4px">' + esc(U.truncate(t.answer || '답변 없음', 220)) + '</div>';
+        if (t.answer && t.review) {
+          html += '<div class="rv-mini" data-qi="' + t.i + '">' + rubricChipsHtml(t.review.criteria) + deliveryChipsHtml(t.delivery) +
+            '<details class="rv-details"><summary>점수 근거 · 잘한 점 · 보완할 점</summary>' + reviewDetailsHtml(t.review, { hideGuide: true }) + '</details></div>';
+        }
+        html += '</div>';
       });
       if (b.weakest) html += '<div class="hint-box" style="margin-top:12px"><b>한 줄 코칭</b><br>' + esc(b.weakest.axisNote) + '</div>';
     } else {
@@ -6635,6 +7774,10 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
       '<button class="btn btn-sm btn-ghost" data-go="sheet">치트시트에서 보기</button>' +
       '<button class="btn btn-sm btn-ghost" id="copyQuick">기록 복사</button>' +
       (b.answered ? '<span class="tiny faint" style="margin-left:auto;align-self:center">치트시트에 자동 저장됨</span>' : '') + '</div></div>';
+
+    if (b.answered && b.weakest && b.transcript && b.transcript[b.weakest.index] && b.transcript[b.weakest.index].review) {
+      html += '<div class="card" id="strongerCard" style="margin-top:14px">' + strongerCardInner(b.transcript[b.weakest.index], { index: b.weakest.index, pending: quickAiPendingBrief === b }) + '</div>';
+    }
 
     html += '<div class="brief" id="briefingPlayer"><div class="brief-head"><h3>코치 오디오 브리핑</h3><span class="brief-status" id="briefStatus">준비됨</span><span class="spacer"></span><span class="tiny faint">코치 목소리 · 면접관보다 느리고 낮게</span></div>' +
       '<div class="brief-controls"><button class="btn btn-sm btn-primary" id="briefPlay"><svg><use href="#i-play"/></svg><span>재생</span></button>' +
@@ -7086,7 +8229,7 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
       if (quick.phase === 'between') { quickNext(); return; }
       if (quick.phase === 'listening') {
         var text = (quick.transcript + ' ' + (quick.interim || '')).trim();
-        if (text) quickFinalize(quick.idx, text);
+        if (text) quickFinalize(quick.idx, text, { source: 'voice' });
         else toast('아직 인식된 답변이 없습니다. 조금 더 말씀해 주세요.');
       }
     });
@@ -7097,7 +8240,7 @@ textarea.field::placeholder,input.field::placeholder{color:#6E8298}
       if (!quick || !quick.active) return;
       if (quick.phase === 'listening') {
         var text = (quick.transcript + ' ' + (quick.interim || '')).trim();
-        if (text.length > 5) { quickFinalize(quick.idx, text); setTimeout(function () { quickFinish(); }, 220); return; }
+        if (text.length > 5) { quickFinalize(quick.idx, text, { source: 'voice' }); setTimeout(function () { quickFinish(); }, 220); return; }
       }
       quickFinish();
     });
